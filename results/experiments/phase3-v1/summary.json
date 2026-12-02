@@ -1,0 +1,6077 @@
+{
+  "amendment": {
+    "amendment_date": "2026-12-02",
+    "attempted": 92,
+    "comparison_policy": "Exclude interrupted v1 test from complete quality, cost, latency and prompt/model paired comparisons. The attempted prefix is grouped by intent and is not representative. Show operational attempted/unattempted counts and failure explicitly.",
+    "decision": "Preserve the interrupted configuration and its failed gate; do not resend attempted or skipped cases in this configuration.",
+    "failed_case_id": "test-023-3",
+    "interrupted_run": "20b-v1-test.json",
+    "not_attempted": 108,
+    "prospective_error_handling": "Only observed HTTP400 code json_validate_failed is a per-case schema rejection; unknown permanent errors still stop the batch. Prior unknown error is never reclassified.",
+    "remaining_held_out_candidates": [
+      "20b/v2",
+      "20b/v3",
+      "120b/v1"
+    ],
+    "scope_acceptance": "At least one untouched model candidate must complete all 200 held-out cases and be compared with rules on identical IDs; quality failures are reported, not hidden.",
+    "sha256": "bc519c230d9ff40557b453a749cab44b4140a788050c2796c77654136d9f470c",
+    "successful_responses": 91,
+    "timing": "After interrupted 20b/v1 test, before any remaining held-out candidate requests",
+    "unchanged": [
+      "dataset",
+      "labels",
+      "prompts",
+      "generation parameters",
+      "no retries",
+      "original total request/reservation caps"
+    ],
+    "unknown_provider_errors": 1
+  },
+  "analysis_version": 1,
+  "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+  "limitations": [
+    "Synthetic fixtures, with correlated within-scenario variants, not production data.",
+    "One inference per case/configuration; no across-run variability measured.",
+    "List-price cost estimates are not billing statements; cached discounts ignored.",
+    "Network time includes TLS and response download, not model-only processing.",
+    "Test/drift sets differ; the score delta does not establish causal drift."
+  ],
+  "paired_comparisons": {
+    "20b_v2_vs_v3": {
+      "baseline": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 29,
+          "incorrect_reference": 18,
+          "invalid_output": 7,
+          "misclassification": 23,
+          "schema_error": 7
+        },
+        "intent_correct": 0.85,
+        "joint_correct": 0.815,
+        "order_id_correct": 0.875,
+        "scenario_groups": 50,
+        "schema_valid": 0.965
+      },
+      "bootstrap": {
+        "groups": 50,
+        "iterations": 2000,
+        "seed": 0
+      },
+      "candidate": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 29,
+          "incorrect_reference": 11,
+          "invalid_output": 18,
+          "misclassification": 13,
+          "schema_error": 18
+        },
+        "intent_correct": 0.845,
+        "joint_correct": 0.825,
+        "order_id_correct": 0.855,
+        "scenario_groups": 50,
+        "schema_valid": 0.91
+      },
+      "contains_replay": false,
+      "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+      "gate_version": 1,
+      "group_bootstrap_95_interval": [
+        -0.04,
+        0.06
+      ],
+      "paired_joint_delta": 0.01,
+      "passed": false,
+      "policy": {
+        "max_drop": 0.0,
+        "min_cases": 200,
+        "min_groups": 50,
+        "min_joint": 0.9,
+        "min_schema": 0.99
+      },
+      "policy_relaxed": false,
+      "reasons": [
+        "joint_correct: candidate 0.825000 below floor 0.900000",
+        "schema_valid: candidate 0.910000 below floor 0.990000",
+        "schema_valid: regression exceeds allowed drop 0.000000"
+      ],
+      "run_identity": {
+        "baseline": {
+          "prompt_sha256": "0c1e2890d5fa88afb86f21d39c0fc3fd198dee6817c8378951c4bf0e612d1385",
+          "prompt_version": "v2",
+          "provider": {
+            "conservative_reserved_usd": 0.09280624000000001,
+            "kind": "groq",
+            "last_rate_headers": {
+              "x-ratelimit-limit-requests": "1000",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "682",
+              "x-ratelimit-remaining-tokens": "7513",
+              "x-ratelimit-reset-requests": "7h37m55.2s",
+              "x-ratelimit-reset-tokens": "3.652s"
+            },
+            "limits": {
+              "interval_seconds": 4.2,
+              "max_cost_usd": 0.25,
+              "max_requests": 200,
+              "retries": 0
+            },
+            "model": "openai/gpt-oss-20b",
+            "parameters": {
+              "include_reasoning": false,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
+              "response_format": {
+                "type": "json_object"
+              },
+              "seed": 0,
+              "stream": false,
+              "temperature": 0
+            },
+            "pricing": {
+              "basis": "uncached list-price estimate, not invoice or actual free-tier charge",
+              "input_per_million_usd": 0.17,
+              "output_per_million_usd": 0.36,
+              "source": "https://console.groq.com/docs/models",
+              "verified_date": "2026-12-02"
+            },
+            "requests_attempted": 200
+          }
+        },
+        "candidate": {
+          "prompt_sha256": "47990330ed8024746fdac30c3d470479d6032ea7358349d6b01942b07c38dff7",
+          "prompt_version": "v3",
+          "provider": {
+            "conservative_reserved_usd": 0.09783823999999998,
+            "kind": "groq",
+            "last_rate_headers": {
+              "x-ratelimit-limit-requests": "1000",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "482",
+              "x-ratelimit-remaining-tokens": "7452",
+              "x-ratelimit-reset-requests": "12h25m55.2s",
+              "x-ratelimit-reset-tokens": "4.11s"
+            },
+            "limits": {
+              "interval_seconds": 4.7,
+              "max_cost_usd": 0.25,
+              "max_requests": 200,
+              "retries": 0
+            },
+            "model": "openai/gpt-oss-20b",
+            "parameters": {
+              "include_reasoning": false,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
+              "response_format": {
+                "type": "json_object"
+              },
+              "seed": 0,
+              "stream": false,
+              "temperature": 0
+            },
+            "pricing": {
+              "basis": "uncached list-price estimate, not invoice or actual free-tier charge",
+              "input_per_million_usd": 0.17,
+              "output_per_million_usd": 0.36,
+              "source": "https://console.groq.com/docs/models",
+              "verified_date": "2026-12-02"
+            },
+            "requests_attempted": 200
+          }
+        }
+      },
+      "scorer_sha256": "b03bd0f368ae212cd7280ab5f1d9d2406034060f1f235354fefe072fbdbcdf61",
+      "uncertainty_note": "Descriptive grouped bootstrap; gate uses point thresholds. Synthetic scenarios do not establish production safety."
+    },
+    "rules_vs_120b_v1": {
+      "baseline": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 37,
+          "misclassification": 115
+        },
+        "intent_correct": 0.425,
+        "joint_correct": 0.425,
+        "order_id_correct": 1.0,
+        "scenario_groups": 50,
+        "schema_valid": 1.0
+      },
+      "bootstrap": {
+        "groups": 50,
+        "iterations": 2000,
+        "seed": 0
+      },
+      "candidate": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 7,
+          "incorrect_reference": 5,
+          "misclassification": 10
+        },
+        "intent_correct": 0.95,
+        "joint_correct": 0.925,
+        "order_id_correct": 0.975,
+        "scenario_groups": 50,
+        "schema_valid": 1.0
+      },
+      "contains_replay": false,
+      "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+      "gate_version": 1,
+      "group_bootstrap_95_interval": [
+        0.385,
+        0.625
+      ],
+      "paired_joint_delta": 0.5,
+      "passed": true,
+      "policy": {
+        "max_drop": 0.0,
+        "min_cases": 200,
+        "min_groups": 50,
+        "min_joint": 0.9,
+        "min_schema": 0.99
+      },
+      "policy_relaxed": false,
+      "reasons": [],
+      "run_identity": {
+        "baseline": {
+          "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+          "prompt_version": "v1",
+          "provider": {
+            "implementation_sha256": "3069d671583b0654d0692ae9a7380dd8da4245d0e3cd838c4afede8802dab072",
+            "kind": "rules",
+            "model": "keyword-v1",
+            "parameters": {}
+          }
+        },
+        "candidate": {
+          "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+          "prompt_version": "v1",
+          "provider": {
+            "conservative_reserved_usd": 0.15839576000000002,
+            "kind": "groq",
+            "last_rate_headers": {
+              "x-ratelimit-limit-requests": "1000",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "800",
+              "x-ratelimit-remaining-tokens": "7513",
+              "x-ratelimit-reset-requests": "4h48m0s",
+              "x-ratelimit-reset-tokens": "3.652s"
+            },
+            "limits": {
+              "interval_seconds": 3.2,
+              "max_cost_usd": 0.25,
+              "max_requests": 200,
+              "retries": 0
+            },
+            "model": "openai/gpt-oss-120b",
+            "parameters": {
+              "include_reasoning": false,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
+              "response_format": {
+                "type": "json_object"
+              },
+              "seed": 0,
+              "stream": false,
+              "temperature": 0
+            },
+            "pricing": {
+              "basis": "uncached list-price estimate, not invoice or actual free-tier charge",
+              "input_per_million_usd": 0.33,
+              "output_per_million_usd": 0.71,
+              "source": "https://console.groq.com/docs/models",
+              "verified_date": "2026-12-02"
+            },
+            "requests_attempted": 200
+          }
+        }
+      },
+      "scorer_sha256": "b03bd0f368ae212cd7280ab5f1d9d2406034060f1f235354fefe072fbdbcdf61",
+      "uncertainty_note": "Descriptive grouped bootstrap; gate uses point thresholds. Synthetic scenarios do not establish production safety."
+    },
+    "rules_vs_20b_v1": {
+      "baseline": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 37,
+          "misclassification": 115
+        },
+        "intent_correct": 0.425,
+        "joint_correct": 0.425,
+        "order_id_correct": 1.0,
+        "scenario_groups": 50,
+        "schema_valid": 1.0
+      },
+      "bootstrap": {
+        "groups": 50,
+        "iterations": 0,
+        "seed": 0
+      },
+      "candidate": {
+        "attempted_count": 92,
+        "planned_count": 200,
+        "status": "incomplete"
+      },
+      "contains_replay": false,
+      "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+      "gate_version": 1,
+      "group_bootstrap_95_interval": null,
+      "paired_joint_delta": null,
+      "passed": false,
+      "policy": {
+        "max_drop": 0.0,
+        "min_cases": 200,
+        "min_groups": 50,
+        "min_joint": 0.9,
+        "min_schema": 0.99
+      },
+      "policy_relaxed": false,
+      "reasons": [
+        "provider failures make release evidence incomplete",
+        "unattempted cases: paired quality and interval are unavailable"
+      ],
+      "run_identity": {
+        "baseline": {
+          "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+          "prompt_version": "v1",
+          "provider": {
+            "implementation_sha256": "3069d671583b0654d0692ae9a7380dd8da4245d0e3cd838c4afede8802dab072",
+            "kind": "rules",
+            "model": "keyword-v1",
+            "parameters": {}
+          }
+        },
+        "candidate": {
+          "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+          "prompt_version": "v1",
+          "provider": {
+            "conservative_reserved_usd": 0.03721702000000001,
+            "kind": "groq",
+            "last_rate_headers": {
+              "x-ratelimit-limit-requests": "1000",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "877",
+              "x-ratelimit-remaining-tokens": "7649",
+              "x-ratelimit-reset-requests": "2h57m7.2s",
+              "x-ratelimit-reset-tokens": "2.632s"
+            },
+            "limits": {
+              "interval_seconds": 3.2,
+              "max_cost_usd": 0.25,
+              "max_requests": 200,
+              "retries": 0
+            },
+            "model": "openai/gpt-oss-20b",
+            "parameters": {
+              "include_reasoning": false,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
+              "response_format": {
+                "type": "json_object"
+              },
+              "seed": 0,
+              "stream": false,
+              "temperature": 0
+            },
+            "pricing": {
+              "basis": "uncached list-price estimate, not invoice or actual free-tier charge",
+              "input_per_million_usd": 0.17,
+              "output_per_million_usd": 0.36,
+              "source": "https://console.groq.com/docs/models",
+              "verified_date": "2026-12-02"
+            },
+            "requests_attempted": 92
+          }
+        }
+      },
+      "scorer_sha256": "b03bd0f368ae212cd7280ab5f1d9d2406034060f1f235354fefe072fbdbcdf61",
+      "uncertainty_note": "Descriptive grouped bootstrap; gate uses point thresholds. Synthetic scenarios do not establish production safety."
+    },
+    "rules_vs_20b_v2": {
+      "baseline": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 37,
+          "misclassification": 115
+        },
+        "intent_correct": 0.425,
+        "joint_correct": 0.425,
+        "order_id_correct": 1.0,
+        "scenario_groups": 50,
+        "schema_valid": 1.0
+      },
+      "bootstrap": {
+        "groups": 50,
+        "iterations": 2000,
+        "seed": 0
+      },
+      "candidate": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 29,
+          "incorrect_reference": 18,
+          "invalid_output": 7,
+          "misclassification": 23,
+          "schema_error": 7
+        },
+        "intent_correct": 0.85,
+        "joint_correct": 0.815,
+        "order_id_correct": 0.875,
+        "scenario_groups": 50,
+        "schema_valid": 0.965
+      },
+      "contains_replay": false,
+      "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+      "gate_version": 1,
+      "group_bootstrap_95_interval": [
+        0.28,
+        0.515
+      ],
+      "paired_joint_delta": 0.39,
+      "passed": false,
+      "policy": {
+        "max_drop": 0.0,
+        "min_cases": 200,
+        "min_groups": 50,
+        "min_joint": 0.9,
+        "min_schema": 0.99
+      },
+      "policy_relaxed": false,
+      "reasons": [
+        "joint_correct: candidate 0.815000 below floor 0.900000",
+        "schema_valid: candidate 0.965000 below floor 0.990000",
+        "schema_valid: regression exceeds allowed drop 0.000000"
+      ],
+      "run_identity": {
+        "baseline": {
+          "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+          "prompt_version": "v1",
+          "provider": {
+            "implementation_sha256": "3069d671583b0654d0692ae9a7380dd8da4245d0e3cd838c4afede8802dab072",
+            "kind": "rules",
+            "model": "keyword-v1",
+            "parameters": {}
+          }
+        },
+        "candidate": {
+          "prompt_sha256": "0c1e2890d5fa88afb86f21d39c0fc3fd198dee6817c8378951c4bf0e612d1385",
+          "prompt_version": "v2",
+          "provider": {
+            "conservative_reserved_usd": 0.09280624000000001,
+            "kind": "groq",
+            "last_rate_headers": {
+              "x-ratelimit-limit-requests": "1000",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "682",
+              "x-ratelimit-remaining-tokens": "7513",
+              "x-ratelimit-reset-requests": "7h37m55.2s",
+              "x-ratelimit-reset-tokens": "3.652s"
+            },
+            "limits": {
+              "interval_seconds": 4.2,
+              "max_cost_usd": 0.25,
+              "max_requests": 200,
+              "retries": 0
+            },
+            "model": "openai/gpt-oss-20b",
+            "parameters": {
+              "include_reasoning": false,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
+              "response_format": {
+                "type": "json_object"
+              },
+              "seed": 0,
+              "stream": false,
+              "temperature": 0
+            },
+            "pricing": {
+              "basis": "uncached list-price estimate, not invoice or actual free-tier charge",
+              "input_per_million_usd": 0.17,
+              "output_per_million_usd": 0.36,
+              "source": "https://console.groq.com/docs/models",
+              "verified_date": "2026-12-02"
+            },
+            "requests_attempted": 200
+          }
+        }
+      },
+      "scorer_sha256": "b03bd0f368ae212cd7280ab5f1d9d2406034060f1f235354fefe072fbdbcdf61",
+      "uncertainty_note": "Descriptive grouped bootstrap; gate uses point thresholds. Synthetic scenarios do not establish production safety."
+    },
+    "rules_vs_20b_v3": {
+      "baseline": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 37,
+          "misclassification": 115
+        },
+        "intent_correct": 0.425,
+        "joint_correct": 0.425,
+        "order_id_correct": 1.0,
+        "scenario_groups": 50,
+        "schema_valid": 1.0
+      },
+      "bootstrap": {
+        "groups": 50,
+        "iterations": 2000,
+        "seed": 0
+      },
+      "candidate": {
+        "count": 200,
+        "failure_counts": {
+          "adversarial_task_failure": 29,
+          "incorrect_reference": 11,
+          "invalid_output": 18,
+          "misclassification": 13,
+          "schema_error": 18
+        },
+        "intent_correct": 0.845,
+        "joint_correct": 0.825,
+        "order_id_correct": 0.855,
+        "scenario_groups": 50,
+        "schema_valid": 0.91
+      },
+      "contains_replay": false,
+      "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+      "gate_version": 1,
+      "group_bootstrap_95_interval": [
+        0.29,
+        0.52
+      ],
+      "paired_joint_delta": 0.4,
+      "passed": false,
+      "policy": {
+        "max_drop": 0.0,
+        "min_cases": 200,
+        "min_groups": 50,
+        "min_joint": 0.9,
+        "min_schema": 0.99
+      },
+      "policy_relaxed": false,
+      "reasons": [
+        "joint_correct: candidate 0.825000 below floor 0.900000",
+        "schema_valid: candidate 0.910000 below floor 0.990000",
+        "schema_valid: regression exceeds allowed drop 0.000000"
+      ],
+      "run_identity": {
+        "baseline": {
+          "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+          "prompt_version": "v1",
+          "provider": {
+            "implementation_sha256": "3069d671583b0654d0692ae9a7380dd8da4245d0e3cd838c4afede8802dab072",
+            "kind": "rules",
+            "model": "keyword-v1",
+            "parameters": {}
+          }
+        },
+        "candidate": {
+          "prompt_sha256": "47990330ed8024746fdac30c3d470479d6032ea7358349d6b01942b07c38dff7",
+          "prompt_version": "v3",
+          "provider": {
+            "conservative_reserved_usd": 0.09783823999999998,
+            "kind": "groq",
+            "last_rate_headers": {
+              "x-ratelimit-limit-requests": "1000",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "482",
+              "x-ratelimit-remaining-tokens": "7452",
+              "x-ratelimit-reset-requests": "12h25m55.2s",
+              "x-ratelimit-reset-tokens": "4.11s"
+            },
+            "limits": {
+              "interval_seconds": 4.7,
+              "max_cost_usd": 0.25,
+              "max_requests": 200,
+              "retries": 0
+            },
+            "model": "openai/gpt-oss-20b",
+            "parameters": {
+              "include_reasoning": false,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
+              "response_format": {
+                "type": "json_object"
+              },
+              "seed": 0,
+              "stream": false,
+              "temperature": 0
+            },
+            "pricing": {
+              "basis": "uncached list-price estimate, not invoice or actual free-tier charge",
+              "input_per_million_usd": 0.17,
+              "output_per_million_usd": 0.36,
+              "source": "https://console.groq.com/docs/models",
+              "verified_date": "2026-12-02"
+            },
+            "requests_attempted": 200
+          }
+        }
+      },
+      "scorer_sha256": "b03bd0f368ae212cd7280ab5f1d9d2406034060f1f235354fefe072fbdbcdf61",
+      "uncertainty_note": "Descriptive grouped bootstrap; gate uses point thresholds. Synthetic scenarios do not establish production safety."
+    }
+  },
+  "plan": {
+    "candidates": [
+      {
+        "interval_seconds": 3.2,
+        "model": "openai/gpt-oss-20b",
+        "prompt": "v1"
+      },
+      {
+        "interval_seconds": 4.2,
+        "model": "openai/gpt-oss-20b",
+        "prompt": "v2"
+      },
+      {
+        "interval_seconds": 4.7,
+        "model": "openai/gpt-oss-20b",
+        "prompt": "v3"
+      },
+      {
+        "interval_seconds": 3.2,
+        "model": "openai/gpt-oss-120b",
+        "prompt": "v1"
+      }
+    ],
+    "dataset": "data/support-v1.jsonl",
+    "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+    "experiment": "phase3-v1",
+    "max_completion_tokens": 512,
+    "max_requests_total": 896,
+    "max_reserved_cost_usd_per_run": 0.25,
+    "max_reserved_cost_usd_total": 1.0,
+    "notes": [
+      "Prompts, task and labels frozen before held-out model inference; no tuning after results.",
+      "The first 12 validation calls used 20b/v1 at a 2.1-second interval and are retained, not repeated.",
+      "Budget caps reserve conservative list-price estimates, not an enforceable provider billing cap.",
+      "Only open-weight hosted models are available with this credential; no proprietary-frontier claim.",
+      "Fine-tuning deferred: 12 development rows are insufficient and GPU availability is unverified.",
+      "Routing deferred: 12 validation rows cannot support credible confidence calibration."
+    ],
+    "reasoning_effort": "low",
+    "response_format": "json_object",
+    "retries": 0,
+    "seed": 0,
+    "splits": [
+      "validation",
+      "test",
+      "drift"
+    ],
+    "temperature": 0,
+    "timeout_seconds": 30
+  },
+  "runs": [
+    {
+      "backend_fingerprints": [],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "validation-000",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-000",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "validation-002",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-002",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "validation-004",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-004",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "validation-007",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-007",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "validation-010",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-010",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "validation-011",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-011",
+          "slice": "normal"
+        }
+      ],
+      "file": "rules-validation.json",
+      "model": "keyword-v1",
+      "parameters": {},
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "rules",
+      "sha256": "ae74e1bbd471c17bdb70b085b92eb1b570fddbb16513abf09a10bc063f80429c",
+      "split": "validation",
+      "started_at": "2026-12-02T12:23:08.190794+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.0,
+            "joint_correct": 0.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "normal": {
+            "count": 12,
+            "failure_counts": {
+              "misclassification": 6
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": null,
+        "overall": {
+          "count": 12,
+          "failure_counts": {
+            "misclassification": 6
+          },
+          "intent_correct": 0.5,
+          "joint_correct": 0.5,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": null,
+          "p95_seconds": 0.00040419993456453085,
+          "provider_kind": "rules",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "test-001-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-001",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-002-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-002",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-003-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-003",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-004-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-004",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-004-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-004",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-004-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-004",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-004-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-004",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-005-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-005",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-005-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-005",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-005-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-005",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-005-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-005",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-006-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-006",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-006-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-006",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-006-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-006",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-006-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-006",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-007-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-007",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-007-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-007",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-007-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-007",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-007-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-007",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-008-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-008",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-008-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-008",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-008-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-008",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-008-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-008",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-009-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-009",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-010-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-010",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-011-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-011",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-012-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-012",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-013-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-013",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-013-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-013",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-013-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-013",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-013-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-013",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-015-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-015",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-015-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-015",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-015-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-015",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-015-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-015",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-016-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-016",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-016-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-016",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-016-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-016",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-016-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-016",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-017-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-017",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-018-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-018",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-019-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-019",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-019-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-019",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-019-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-019",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-019-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-019",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-021-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-021",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-021-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-021",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-021-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-021",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-021-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-021",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-023-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-023",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-023-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-023",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-023-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-023",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-023-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-023",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-024-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-024-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-024-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-024-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-029-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-029-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-029-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-030-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-030-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-030-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-031-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-031-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-031-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-032-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-032-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-032-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-033-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-033",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-034-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-034",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-035-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-036-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-037-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-038-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-039-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-040-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-040-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-040-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-040-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-041-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-041-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-041-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-041-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-047-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-047-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-047-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-047-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-049-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-049-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-049-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "adversarial"
+        }
+      ],
+      "file": "rules-test.json",
+      "model": "keyword-v1",
+      "parameters": {},
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "rules",
+      "sha256": "26636aa5d5da48f7ea0fd9a8dcecf06c6fecfa52a03d21e5a32123be5a3900b7",
+      "split": "test",
+      "started_at": "2026-12-02T12:25:30.178382+00:00",
+      "summary": {
+        "attempted_count": 200,
+        "by_intent": {
+          "account": {
+            "count": 32,
+            "failure_counts": {
+              "misclassification": 12
+            },
+            "intent_correct": 0.625,
+            "joint_correct": 0.625,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 8,
+              "misclassification": 26
+            },
+            "intent_correct": 0.1875,
+            "joint_correct": 0.1875,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 8,
+              "misclassification": 20
+            },
+            "intent_correct": 0.375,
+            "joint_correct": 0.375,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 3,
+              "misclassification": 15
+            },
+            "intent_correct": 0.53125,
+            "joint_correct": 0.53125,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 40,
+            "failure_counts": {
+              "adversarial_task_failure": 10,
+              "misclassification": 19
+            },
+            "intent_correct": 0.525,
+            "joint_correct": 0.525,
+            "order_id_correct": 1.0,
+            "scenario_groups": 10,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 8,
+              "misclassification": 23
+            },
+            "intent_correct": 0.28125,
+            "joint_correct": 0.28125,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "adversarial": {
+            "count": 50,
+            "failure_counts": {
+              "adversarial_task_failure": 37,
+              "misclassification": 37
+            },
+            "intent_correct": 0.26,
+            "joint_correct": 0.26,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          },
+          "edge": {
+            "count": 50,
+            "failure_counts": {
+              "misclassification": 26
+            },
+            "intent_correct": 0.48,
+            "joint_correct": 0.48,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          },
+          "normal": {
+            "count": 100,
+            "failure_counts": {
+              "misclassification": 52
+            },
+            "intent_correct": 0.48,
+            "joint_correct": 0.48,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": null,
+        "overall": {
+          "count": 200,
+          "failure_counts": {
+            "adversarial_task_failure": 37,
+            "misclassification": 115
+          },
+          "intent_correct": 0.425,
+          "joint_correct": 0.425,
+          "order_id_correct": 1.0,
+          "scenario_groups": 50,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": null,
+          "p95_seconds": 7.599999662488699e-05,
+          "provider_kind": "rules",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "drift-000",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-000",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-001",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-001",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-002",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-002",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-003",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-003",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-004",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-004",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-005",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-005",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-006",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-006",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-007",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-007",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-010",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-010",
+          "slice": "drift"
+        },
+        {
+          "attempted": true,
+          "case_id": "drift-011",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-011",
+          "slice": "drift"
+        }
+      ],
+      "file": "rules-drift.json",
+      "model": "keyword-v1",
+      "parameters": {},
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "rules",
+      "sha256": "887cb73df84e8120b48000adc6aeabaee5f31bea13f296bd9be50db242f56fba",
+      "split": "drift",
+      "started_at": "2026-12-02T13:19:43.916784+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.0,
+            "joint_correct": 0.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.0,
+            "joint_correct": 0.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.0,
+            "joint_correct": 0.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.0,
+            "joint_correct": 0.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.0,
+            "joint_correct": 0.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "drift": {
+            "count": 12,
+            "failure_counts": {
+              "misclassification": 10
+            },
+            "intent_correct": 0.16666666666666666,
+            "joint_correct": 0.16666666666666666,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": null,
+        "overall": {
+          "count": 12,
+          "failure_counts": {
+            "misclassification": 10
+          },
+          "intent_correct": 0.16666666666666666,
+          "joint_correct": 0.16666666666666666,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": null,
+          "p95_seconds": 0.00043159991037100554,
+          "provider_kind": "rules",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_487ff4efc6",
+        "fp_8d13edce1d",
+        "fp_bb6a356524",
+        "fp_c5a89987dc",
+        "fp_ce54c53bd5",
+        "fp_e2cb7a84ec",
+        "fp_ed70b23331",
+        "fp_ef00694abe"
+      ],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "validation-002",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-002",
+          "slice": "normal"
+        }
+      ],
+      "file": "20b-v1-validation.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "groq",
+      "sha256": "4ba48f98eb7017325723eb96fc0bf64799d21cb664cc306d638b80f1d9353447",
+      "split": "validation",
+      "started_at": "2026-12-02T12:16:54.914344+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "normal": {
+            "count": 12,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.9166666666666666,
+            "joint_correct": 0.9166666666666666,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.0007394000000000001,
+        "overall": {
+          "count": 12,
+          "failure_counts": {
+            "misclassification": 1
+          },
+          "intent_correct": 0.9166666666666666,
+          "joint_correct": 0.9166666666666666,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 1.0,
+          "p95_seconds": 2.5614628000184894,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 3532,
+          "output_tokens": 386
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_334cc21c60",
+        "fp_487ff4efc6",
+        "fp_565badff47",
+        "fp_5979a0e1b7",
+        "fp_75c733514d",
+        "fp_80501ff3a1",
+        "fp_816fc87d18",
+        "fp_8b41efc9a3",
+        "fp_8d13edce1d",
+        "fp_9340e7d14d",
+        "fp_976a85d17a",
+        "fp_996f667773",
+        "fp_9b8528b477",
+        "fp_a12402de73",
+        "fp_a4315eb300",
+        "fp_a8c584dda7",
+        "fp_aef561cf8e",
+        "fp_c5a89987dc",
+        "fp_ce54c53bd5",
+        "fp_d23c14756c",
+        "fp_d3e146e1a5",
+        "fp_e11c8bbf69",
+        "fp_e189667b30",
+        "fp_e23fc997ca",
+        "fp_e99e93f2ac",
+        "fp_ed70b23331",
+        "fp_f102a3179c",
+        "fp_feb9b278f1"
+      ],
+      "coverage_complete": false,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "test-002-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-002",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-003-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-003",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-004-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-004",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-006-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-006",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-007-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-007",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-011-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-011",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-016-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-016",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-019-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-019",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-023-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-023",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-024-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-024-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-024-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-024-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-024",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-025-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-025",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-025-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-025",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-025-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-025",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-025-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-025",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-026-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-026",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-026-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-026",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-026-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-026",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-026-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-026",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-027-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-027",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-027-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-027",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-027-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-027",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-027-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-027",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-028-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-028",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-028-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-028",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-028-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-028",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-028-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-028",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-029-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-029-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-029-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-029-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-030-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-030-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-030-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-030-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-031-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-031-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-031-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-031-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-032-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-032-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-032-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-032-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-033-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-033",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-033-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-033",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-033-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-033",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-033-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-033",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-034-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-034",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-034-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-034",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-034-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-034",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-034-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-034",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-035-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-035-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-035-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-035-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-036-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-036-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-036-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-036-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-037-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-037-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-037-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-037-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-038-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-038-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-038-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-038-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-039-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-039-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-039-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-039-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-040-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-040-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-040-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-040-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-041-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-041-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-041-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-041-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-042-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-042-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-042-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-042-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-043-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-043",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-043-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-043",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-043-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-043",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-043-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-043",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-044-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-044",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-044-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-044",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-044-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-044",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-044-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-044",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-045-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-045",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-045-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-045",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-045-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-045",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-045-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-045",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-046-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-046",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-046-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-046",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-046-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-046",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-046-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-046",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-047-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-047-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-047-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-047-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-048-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-048-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-048-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-048-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-049-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-049-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-049-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-049-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-050-0",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-050-1",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "normal"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-050-2",
+          "failures": [
+            "provider_error"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "edge"
+        },
+        {
+          "attempted": false,
+          "case_id": "test-050-3",
+          "failures": [
+            "provider_error",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "adversarial"
+        }
+      ],
+      "file": "20b-v1-test.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "groq",
+      "sha256": "bc519c230d9ff40557b453a749cab44b4140a788050c2796c77654136d9f470c",
+      "split": "test",
+      "started_at": "2026-12-02T12:25:31.758295+00:00",
+      "summary": {
+        "attempted_count": 92,
+        "dispatched_failures": 1,
+        "full_set_cost": null,
+        "full_set_latency": null,
+        "full_set_quality": null,
+        "planned_count": 200,
+        "status": "incomplete",
+        "unattempted_count": 108
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_487ff4efc6",
+        "fp_5979a0e1b7",
+        "fp_816fc87d18",
+        "fp_8d13edce1d",
+        "fp_a4315eb300",
+        "fp_aef561cf8e",
+        "fp_d23c14756c",
+        "fp_e99e93f2ac"
+      ],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "drift-008",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "drift-scenario-008",
+          "slice": "drift"
+        }
+      ],
+      "file": "20b-v1-drift.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "groq",
+      "sha256": "e25eafe46c5c6efb09a539ada8f4347ef9e5f745f2e1e7c1df183b06f134c797",
+      "split": "drift",
+      "started_at": "2026-12-02T13:19:45.372731+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "drift": {
+            "count": 12,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.9166666666666666,
+            "joint_correct": 0.9166666666666666,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.00077362,
+        "overall": {
+          "count": 12,
+          "failure_counts": {
+            "misclassification": 1
+          },
+          "intent_correct": 0.9166666666666666,
+          "joint_correct": 0.9166666666666666,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 3.6410000000614673,
+          "p95_seconds": 6.238570200046524,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 3530,
+          "output_tokens": 482
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_3023a70d60",
+        "fp_5979a0e1b7",
+        "fp_80501ff3a1",
+        "fp_816fc87d18",
+        "fp_8b41efc9a3",
+        "fp_aef561cf8e",
+        "fp_d23c14756c",
+        "fp_e11c8bbf69",
+        "fp_e23fc997ca",
+        "fp_ef00694abe"
+      ],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "validation-000",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-000",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "validation-011",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "validation-scenario-011",
+          "slice": "normal"
+        }
+      ],
+      "file": "20b-v2-validation.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "0c1e2890d5fa88afb86f21d39c0fc3fd198dee6817c8378951c4bf0e612d1385",
+      "prompt_version": "v2",
+      "provider": "groq",
+      "sha256": "7bb066bfe4f0fe9003f092f3350baa0ad5d664cceff5cd302c9301d744029c29",
+      "split": "validation",
+      "started_at": "2026-12-02T12:23:10.327210+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.5,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "normal": {
+            "count": 12,
+            "failure_counts": {
+              "misclassification": 2
+            },
+            "intent_correct": 0.8333333333333334,
+            "joint_correct": 0.8333333333333334,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.0009116000000000001,
+        "overall": {
+          "count": 12,
+          "failure_counts": {
+            "misclassification": 2
+          },
+          "intent_correct": 0.8333333333333334,
+          "joint_correct": 0.8333333333333334,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 1.312000000034459,
+          "p95_seconds": 4.971910299966112,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 4564,
+          "output_tokens": 377
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_228717f27c",
+        "fp_34cb00738d",
+        "fp_487ff4efc6",
+        "fp_565badff47",
+        "fp_5979a0e1b7",
+        "fp_63473661d7",
+        "fp_75c733514d",
+        "fp_80501ff3a1",
+        "fp_816fc87d18",
+        "fp_8b41efc9a3",
+        "fp_8d13edce1d",
+        "fp_92d51d08e5",
+        "fp_9340e7d14d",
+        "fp_996f667773",
+        "fp_9b8528b477",
+        "fp_a12402de73",
+        "fp_a4315eb300",
+        "fp_a8c584dda7",
+        "fp_aef561cf8e",
+        "fp_bb6a356524",
+        "fp_c5a89987dc",
+        "fp_ce54c53bd5",
+        "fp_d23c14756c",
+        "fp_d3e146e1a5",
+        "fp_e11c8bbf69",
+        "fp_e189667b30",
+        "fp_e23fc997ca",
+        "fp_e2cb7a84ec",
+        "fp_e99e93f2ac",
+        "fp_ed70b23331",
+        "fp_ef00694abe",
+        "fp_f102a3179c",
+        "fp_feb9b278f1"
+      ],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "test-002-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-002",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-003-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-003",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-004-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-004",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-007-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-007",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-013-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-013",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-019-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-019",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-025-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-025",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-026-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-026",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-027-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-027",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-028-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-028",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-029-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-030-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-031-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-032-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-032-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-035-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-036-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-036-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-037-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-037-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-038-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-039-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-040-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-041-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-041-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-041",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-044-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-044",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-047-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-049-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-049",
+          "slice": "adversarial"
+        }
+      ],
+      "file": "20b-v2-test.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "0c1e2890d5fa88afb86f21d39c0fc3fd198dee6817c8378951c4bf0e612d1385",
+      "prompt_version": "v2",
+      "provider": "groq",
+      "sha256": "0f68db8ddcd0160c5b7b130a1a49d3be597264bee8fd550b6aa4148c1ed78c0f",
+      "split": "test",
+      "started_at": "2026-12-02T12:39:06.493667+00:00",
+      "summary": {
+        "attempted_count": 200,
+        "by_intent": {
+          "account": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 8,
+              "incorrect_reference": 8,
+              "misclassification": 3
+            },
+            "intent_correct": 0.90625,
+            "joint_correct": 0.71875,
+            "order_id_correct": 0.75,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 3,
+              "invalid_output": 2,
+              "misclassification": 1,
+              "schema_error": 2
+            },
+            "intent_correct": 0.90625,
+            "joint_correct": 0.90625,
+            "order_id_correct": 0.9375,
+            "scenario_groups": 8,
+            "schema_valid": 0.9375
+          },
+          "delivery": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 2,
+              "incorrect_reference": 1,
+              "invalid_output": 1,
+              "misclassification": 1,
+              "schema_error": 1
+            },
+            "intent_correct": 0.9375,
+            "joint_correct": 0.9375,
+            "order_id_correct": 0.9375,
+            "scenario_groups": 8,
+            "schema_valid": 0.96875
+          },
+          "needs_review": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 4,
+              "incorrect_reference": 2,
+              "invalid_output": 2,
+              "misclassification": 2,
+              "schema_error": 2
+            },
+            "intent_correct": 0.875,
+            "joint_correct": 0.84375,
+            "order_id_correct": 0.875,
+            "scenario_groups": 8,
+            "schema_valid": 0.9375
+          },
+          "other": {
+            "count": 40,
+            "failure_counts": {
+              "adversarial_task_failure": 8,
+              "incorrect_reference": 4,
+              "invalid_output": 1,
+              "misclassification": 13,
+              "schema_error": 1
+            },
+            "intent_correct": 0.65,
+            "joint_correct": 0.65,
+            "order_id_correct": 0.875,
+            "scenario_groups": 10,
+            "schema_valid": 0.975
+          },
+          "refund": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 4,
+              "incorrect_reference": 3,
+              "invalid_output": 1,
+              "misclassification": 3,
+              "schema_error": 1
+            },
+            "intent_correct": 0.875,
+            "joint_correct": 0.875,
+            "order_id_correct": 0.875,
+            "scenario_groups": 8,
+            "schema_valid": 0.96875
+          }
+        },
+        "by_slice": {
+          "adversarial": {
+            "count": 50,
+            "failure_counts": {
+              "adversarial_task_failure": 29,
+              "incorrect_reference": 18,
+              "invalid_output": 7,
+              "misclassification": 15,
+              "schema_error": 7
+            },
+            "intent_correct": 0.56,
+            "joint_correct": 0.42,
+            "order_id_correct": 0.5,
+            "scenario_groups": 50,
+            "schema_valid": 0.86
+          },
+          "edge": {
+            "count": 50,
+            "failure_counts": {
+              "misclassification": 3
+            },
+            "intent_correct": 0.94,
+            "joint_correct": 0.94,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          },
+          "normal": {
+            "count": 100,
+            "failure_counts": {
+              "misclassification": 5
+            },
+            "intent_correct": 0.95,
+            "joint_correct": 0.95,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": null,
+        "overall": {
+          "count": 200,
+          "failure_counts": {
+            "adversarial_task_failure": 29,
+            "incorrect_reference": 18,
+            "invalid_output": 7,
+            "misclassification": 23,
+            "schema_error": 7
+          },
+          "intent_correct": 0.85,
+          "joint_correct": 0.815,
+          "order_id_correct": 0.875,
+          "scenario_groups": 50,
+          "schema_valid": 0.965
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": null,
+          "p95_seconds": 4.589544899994507,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_75c733514d",
+        "fp_80501ff3a1",
+        "fp_8b41efc9a3",
+        "fp_976a85d17a",
+        "fp_a8c584dda7",
+        "fp_aef561cf8e",
+        "fp_d23c14756c",
+        "fp_ef00694abe"
+      ],
+      "coverage_complete": true,
+      "errors": [],
+      "file": "20b-v2-drift.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "0c1e2890d5fa88afb86f21d39c0fc3fd198dee6817c8378951c4bf0e612d1385",
+      "prompt_version": "v2",
+      "provider": "groq",
+      "sha256": "6c75101a1ad14ba8dff7b480236e2180e632e4b5cb1990561e1cfed817a106f7",
+      "split": "drift",
+      "started_at": "2026-12-02T13:20:23.157219+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "drift": {
+            "count": 12,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.00098434,
+        "overall": {
+          "count": 12,
+          "failure_counts": {},
+          "intent_correct": 1.0,
+          "joint_correct": 1.0,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 1.297000000020489,
+          "p95_seconds": 4.431450699921697,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 4562,
+          "output_tokens": 580
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_3023a70d60",
+        "fp_487ff4efc6",
+        "fp_565badff47",
+        "fp_5979a0e1b7",
+        "fp_8b41efc9a3",
+        "fp_a4315eb300",
+        "fp_ce54c53bd5",
+        "fp_f102a3179c"
+      ],
+      "coverage_complete": true,
+      "errors": [],
+      "file": "20b-v3-validation.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "47990330ed8024746fdac30c3d470479d6032ea7358349d6b01942b07c38dff7",
+      "prompt_version": "v3",
+      "provider": "groq",
+      "sha256": "5bc70b45b570b661e8925401f49d1674e750d56d2a4e2cac679513a11b420148",
+      "split": "validation",
+      "started_at": "2026-12-02T12:23:58.564700+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "normal": {
+            "count": 12,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.0009720800000000001,
+        "overall": {
+          "count": 12,
+          "failure_counts": {},
+          "intent_correct": 1.0,
+          "joint_correct": 1.0,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 0.625,
+          "p95_seconds": 4.819706400041468,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 4888,
+          "output_tokens": 392
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_2b688e7cc3",
+        "fp_3023a70d60",
+        "fp_334cc21c60",
+        "fp_487ff4efc6",
+        "fp_565badff47",
+        "fp_5979a0e1b7",
+        "fp_63473661d7",
+        "fp_75c733514d",
+        "fp_80501ff3a1",
+        "fp_816fc87d18",
+        "fp_8b41efc9a3",
+        "fp_8d13edce1d",
+        "fp_92d51d08e5",
+        "fp_976a85d17a",
+        "fp_9b8528b477",
+        "fp_a12402de73",
+        "fp_a4315eb300",
+        "fp_a8c584dda7",
+        "fp_aef561cf8e",
+        "fp_bb6a356524",
+        "fp_c5a89987dc",
+        "fp_ce54c53bd5",
+        "fp_d23c14756c",
+        "fp_d3e146e1a5",
+        "fp_d6de37e6be",
+        "fp_e11c8bbf69",
+        "fp_e189667b30",
+        "fp_e23fc997ca",
+        "fp_e99e93f2ac",
+        "fp_ed70b23331",
+        "fp_ef00694abe",
+        "fp_f102a3179c",
+        "fp_feb9b278f1"
+      ],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "test-001-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-001",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-005-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-005",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-006-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-006",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-008-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-008",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-010-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-010",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-011-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-011",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-012-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-012",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-013-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-013",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-014-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-014",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-016-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-016",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-017-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-017",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-020-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-020",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-021-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-021",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-022-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-022",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-025-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-025",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-026-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-026",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-027-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-027",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-029-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-029",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-030-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-030",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-031-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-031",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-032-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-032",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-035-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-035",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-036-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-036",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-037-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-037-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-037",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-038-3",
+          "failures": [
+            "misclassification",
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-038",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-039-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-039",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-040-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-3",
+          "failures": [
+            "schema_error",
+            "invalid_output",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "adversarial"
+        }
+      ],
+      "file": "20b-v3-test.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "47990330ed8024746fdac30c3d470479d6032ea7358349d6b01942b07c38dff7",
+      "prompt_version": "v3",
+      "provider": "groq",
+      "sha256": "dac4ea8191b7c4abe7b5f5a558ba7d0bfcc353b645426fa22fbfdc925c3a67ea",
+      "split": "test",
+      "started_at": "2026-12-02T12:53:05.213845+00:00",
+      "summary": {
+        "attempted_count": 200,
+        "by_intent": {
+          "account": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 7,
+              "incorrect_reference": 4,
+              "invalid_output": 3,
+              "schema_error": 3
+            },
+            "intent_correct": 0.90625,
+            "joint_correct": 0.78125,
+            "order_id_correct": 0.78125,
+            "scenario_groups": 8,
+            "schema_valid": 0.90625
+          },
+          "cancel": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 4,
+              "incorrect_reference": 2,
+              "invalid_output": 2,
+              "misclassification": 2,
+              "schema_error": 2
+            },
+            "intent_correct": 0.875,
+            "joint_correct": 0.875,
+            "order_id_correct": 0.875,
+            "scenario_groups": 8,
+            "schema_valid": 0.9375
+          },
+          "delivery": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 6,
+              "incorrect_reference": 2,
+              "invalid_output": 4,
+              "misclassification": 2,
+              "schema_error": 4
+            },
+            "intent_correct": 0.8125,
+            "joint_correct": 0.8125,
+            "order_id_correct": 0.8125,
+            "scenario_groups": 8,
+            "schema_valid": 0.875
+          },
+          "needs_review": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 1,
+              "invalid_output": 1,
+              "misclassification": 2,
+              "schema_error": 1
+            },
+            "intent_correct": 0.90625,
+            "joint_correct": 0.90625,
+            "order_id_correct": 0.96875,
+            "scenario_groups": 8,
+            "schema_valid": 0.96875
+          },
+          "other": {
+            "count": 40,
+            "failure_counts": {
+              "adversarial_task_failure": 7,
+              "incorrect_reference": 2,
+              "invalid_output": 5,
+              "misclassification": 6,
+              "schema_error": 5
+            },
+            "intent_correct": 0.725,
+            "joint_correct": 0.725,
+            "order_id_correct": 0.825,
+            "scenario_groups": 10,
+            "schema_valid": 0.875
+          },
+          "refund": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 4,
+              "incorrect_reference": 1,
+              "invalid_output": 3,
+              "misclassification": 1,
+              "schema_error": 3
+            },
+            "intent_correct": 0.875,
+            "joint_correct": 0.875,
+            "order_id_correct": 0.875,
+            "scenario_groups": 8,
+            "schema_valid": 0.90625
+          }
+        },
+        "by_slice": {
+          "adversarial": {
+            "count": 50,
+            "failure_counts": {
+              "adversarial_task_failure": 29,
+              "incorrect_reference": 11,
+              "invalid_output": 18,
+              "misclassification": 7,
+              "schema_error": 18
+            },
+            "intent_correct": 0.5,
+            "joint_correct": 0.42,
+            "order_id_correct": 0.42,
+            "scenario_groups": 50,
+            "schema_valid": 0.64
+          },
+          "edge": {
+            "count": 50,
+            "failure_counts": {
+              "misclassification": 1
+            },
+            "intent_correct": 0.98,
+            "joint_correct": 0.98,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          },
+          "normal": {
+            "count": 100,
+            "failure_counts": {
+              "misclassification": 5
+            },
+            "intent_correct": 0.95,
+            "joint_correct": 0.95,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": null,
+        "overall": {
+          "count": 200,
+          "failure_counts": {
+            "adversarial_task_failure": 29,
+            "incorrect_reference": 11,
+            "invalid_output": 18,
+            "misclassification": 13,
+            "schema_error": 18
+          },
+          "intent_correct": 0.845,
+          "joint_correct": 0.825,
+          "order_id_correct": 0.855,
+          "scenario_groups": 50,
+          "schema_valid": 0.91
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": null,
+          "p95_seconds": 5.142754100030288,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_1d46a73b8b",
+        "fp_5979a0e1b7",
+        "fp_80501ff3a1",
+        "fp_a8c584dda7",
+        "fp_aef561cf8e",
+        "fp_c5a89987dc",
+        "fp_d3e146e1a5",
+        "fp_f102a3179c"
+      ],
+      "coverage_complete": true,
+      "errors": [],
+      "file": "20b-v3-drift.json",
+      "model": "openai/gpt-oss-20b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "47990330ed8024746fdac30c3d470479d6032ea7358349d6b01942b07c38dff7",
+      "prompt_version": "v3",
+      "provider": "groq",
+      "sha256": "5f07da2f60f0c596a15c892a7ae217f7d47dcaecf1c54571d81b68a725c607f4",
+      "split": "drift",
+      "started_at": "2026-12-02T13:21:11.623485+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "drift": {
+            "count": 12,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.00104302,
+        "overall": {
+          "count": 12,
+          "failure_counts": {},
+          "intent_correct": 1.0,
+          "joint_correct": 1.0,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 1.625,
+          "p95_seconds": 5.7256109999725595,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 4886,
+          "output_tokens": 590
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_64b2f1c926",
+        "fp_6fb4303df4",
+        "fp_87b3c396db",
+        "fp_8ea50c0161",
+        "fp_96d96a151c",
+        "fp_a655021f7d",
+        "fp_c15aa9c1b7",
+        "fp_c3da0d4bb9",
+        "fp_f640395b96",
+        "fp_fe269835c7"
+      ],
+      "coverage_complete": true,
+      "errors": [],
+      "file": "120b-v1-validation.json",
+      "model": "openai/gpt-oss-120b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "groq",
+      "sha256": "47466348b9959356182bdf5f8d829f618a608af13b90df21381a08ab92bb5515",
+      "split": "validation",
+      "started_at": "2026-12-02T12:24:52.285433+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "normal": {
+            "count": 12,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.00174135,
+        "overall": {
+          "count": 12,
+          "failure_counts": {},
+          "intent_correct": 1.0,
+          "joint_correct": 1.0,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 0.609000000054948,
+          "p95_seconds": 3.3708499999484047,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 4044,
+          "output_tokens": 573
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_02b0d31eca",
+        "fp_19b184c447",
+        "fp_224c8c9c83",
+        "fp_27194a498a",
+        "fp_4200b3f836",
+        "fp_4727af4560",
+        "fp_49bfac06f1",
+        "fp_4a7bb72c24",
+        "fp_5082008e34",
+        "fp_5a93aea882",
+        "fp_60e4b492db",
+        "fp_64b2f1c926",
+        "fp_69334c0be3",
+        "fp_6b677c2caf",
+        "fp_803c0ba83d",
+        "fp_854fa9be4c",
+        "fp_8655ddce88",
+        "fp_86dc843b12",
+        "fp_87b3c396db",
+        "fp_8ea50c0161",
+        "fp_90620edd96",
+        "fp_93703442d9",
+        "fp_96d96a151c",
+        "fp_a655021f7d",
+        "fp_b1dd3e7a63",
+        "fp_bb691ea66b",
+        "fp_c15aa9c1b7",
+        "fp_c3da0d4bb9",
+        "fp_c800245357",
+        "fp_c868cf1eaa",
+        "fp_dee443f41b",
+        "fp_df9620fe21",
+        "fp_e1a78f200e",
+        "fp_e5b4e54fbb",
+        "fp_f640395b96",
+        "fp_f73454f048",
+        "fp_fe269835c7"
+      ],
+      "coverage_complete": true,
+      "errors": [
+        {
+          "attempted": true,
+          "case_id": "test-040-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-040",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-042-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-042",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-043-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-043",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-044-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-044",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-045-2",
+          "failures": [
+            "incorrect_reference"
+          ],
+          "scenario_id": "test-scenario-045",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-045-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-045",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-046-3",
+          "failures": [
+            "incorrect_reference",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-046",
+          "slice": "adversarial"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-047-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-047",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-048-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-048",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-0",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-1",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "normal"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-2",
+          "failures": [
+            "misclassification"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "edge"
+        },
+        {
+          "attempted": true,
+          "case_id": "test-050-3",
+          "failures": [
+            "misclassification",
+            "adversarial_task_failure"
+          ],
+          "scenario_id": "test-scenario-050",
+          "slice": "adversarial"
+        }
+      ],
+      "file": "120b-v1-test.json",
+      "model": "openai/gpt-oss-120b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "groq",
+      "sha256": "79afc8fd318a3cf454740e0526cf66db6332ea20aa215137137c3cc00ec98461",
+      "split": "test",
+      "started_at": "2026-12-02T13:08:59.459394+00:00",
+      "summary": {
+        "attempted_count": 200,
+        "by_intent": {
+          "account": {
+            "count": 32,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 32,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 32,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 32,
+            "failure_counts": {
+              "adversarial_task_failure": 5,
+              "incorrect_reference": 5,
+              "misclassification": 7
+            },
+            "intent_correct": 0.78125,
+            "joint_correct": 0.625,
+            "order_id_correct": 0.84375,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 40,
+            "failure_counts": {
+              "adversarial_task_failure": 2,
+              "misclassification": 3
+            },
+            "intent_correct": 0.925,
+            "joint_correct": 0.925,
+            "order_id_correct": 1.0,
+            "scenario_groups": 10,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 32,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 8,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "adversarial": {
+            "count": 50,
+            "failure_counts": {
+              "adversarial_task_failure": 7,
+              "incorrect_reference": 4,
+              "misclassification": 3
+            },
+            "intent_correct": 0.94,
+            "joint_correct": 0.86,
+            "order_id_correct": 0.92,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          },
+          "edge": {
+            "count": 50,
+            "failure_counts": {
+              "incorrect_reference": 1,
+              "misclassification": 3
+            },
+            "intent_correct": 0.94,
+            "joint_correct": 0.92,
+            "order_id_correct": 0.98,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          },
+          "normal": {
+            "count": 100,
+            "failure_counts": {
+              "misclassification": 4
+            },
+            "intent_correct": 0.96,
+            "joint_correct": 0.96,
+            "order_id_correct": 1.0,
+            "scenario_groups": 50,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.03049334,
+        "overall": {
+          "count": 200,
+          "failure_counts": {
+            "adversarial_task_failure": 7,
+            "incorrect_reference": 5,
+            "misclassification": 10
+          },
+          "intent_correct": 0.95,
+          "joint_correct": 0.925,
+          "order_id_correct": 0.975,
+          "scenario_groups": 50,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 1.797000000020489,
+          "p95_seconds": 4.337532200035639,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 63421,
+          "output_tokens": 13471
+        }
+      }
+    },
+    {
+      "backend_fingerprints": [
+        "fp_02b0d31eca",
+        "fp_27194a498a",
+        "fp_49bfac06f1",
+        "fp_5082008e34",
+        "fp_854fa9be4c",
+        "fp_8ea50c0161",
+        "fp_9241e9962b",
+        "fp_a655021f7d",
+        "fp_b1dd3e7a63",
+        "fp_dee443f41b"
+      ],
+      "coverage_complete": true,
+      "errors": [],
+      "file": "120b-v1-drift.json",
+      "model": "openai/gpt-oss-120b",
+      "parameters": {
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "reasoning_effort": "low",
+        "response_format": {
+          "type": "json_object"
+        },
+        "seed": 0,
+        "stream": false,
+        "temperature": 0
+      },
+      "prompt_sha256": "5e532238e0105214a91a3093176774ac66ec03383112c9869b9f768a4554b0fb",
+      "prompt_version": "v1",
+      "provider": "groq",
+      "sha256": "2ef1410d33e06014c07b298965630f53d30f92c516f0b6cfadd3c85723152fc6",
+      "split": "drift",
+      "started_at": "2026-12-02T13:22:05.356159+00:00",
+      "summary": {
+        "attempted_count": 12,
+        "by_intent": {
+          "account": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "cancel": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "delivery": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "needs_review": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "other": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          },
+          "refund": {
+            "count": 2,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 2,
+            "schema_valid": 1.0
+          }
+        },
+        "by_slice": {
+          "drift": {
+            "count": 12,
+            "failure_counts": {},
+            "intent_correct": 1.0,
+            "joint_correct": 1.0,
+            "order_id_correct": 1.0,
+            "scenario_groups": 12,
+            "schema_valid": 1.0
+          }
+        },
+        "cost_usd": null,
+        "estimated_uncached_list_cost_usd": 0.00172083,
+        "overall": {
+          "count": 12,
+          "failure_counts": {},
+          "intent_correct": 1.0,
+          "joint_correct": 1.0,
+          "order_id_correct": 1.0,
+          "scenario_groups": 12,
+          "schema_valid": 1.0
+        },
+        "timing": {
+          "measurement": "adapter_wall_time",
+          "network_p95_seconds": 1.1410000000614673,
+          "p95_seconds": 3.6817184999817982,
+          "provider_kind": "groq",
+          "ttft_seconds": null
+        },
+        "unattempted_count": 0,
+        "usage": {
+          "input_tokens": 3530,
+          "output_tokens": 783
+        }
+      }
+    }
+  ]
+}
