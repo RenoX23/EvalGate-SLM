@@ -1,0 +1,30 @@
+{
+  "experiment": "phase3-v1",
+  "dataset": "data/support-v1.jsonl",
+  "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+  "candidates": [
+    {"model": "openai/gpt-oss-20b", "prompt": "v1", "interval_seconds": 3.2},
+    {"model": "openai/gpt-oss-20b", "prompt": "v2", "interval_seconds": 4.2},
+    {"model": "openai/gpt-oss-20b", "prompt": "v3", "interval_seconds": 4.7},
+    {"model": "openai/gpt-oss-120b", "prompt": "v1", "interval_seconds": 3.2}
+  ],
+  "splits": ["validation", "test", "drift"],
+  "max_requests_total": 896,
+  "max_reserved_cost_usd_total": 1.0,
+  "max_reserved_cost_usd_per_run": 0.25,
+  "timeout_seconds": 30,
+  "max_completion_tokens": 512,
+  "seed": 0,
+  "temperature": 0,
+  "reasoning_effort": "low",
+  "response_format": "json_object",
+  "retries": 0,
+  "notes": [
+    "Prompts, task and labels frozen before held-out model inference; no tuning after results.",
+    "The first 12 validation calls used 20b/v1 at a 2.1-second interval and are retained, not repeated.",
+    "Budget caps reserve conservative list-price estimates, not an enforceable provider billing cap.",
+    "Only open-weight hosted models are available with this credential; no proprietary-frontier claim.",
+    "Fine-tuning deferred: 12 development rows are insufficient and GPU availability is unverified.",
+    "Routing deferred: 12 validation rows cannot support credible confidence calibration."
+  ]
+}
