@@ -54,14 +54,20 @@ SQLite is used only for shared local spending reservations, where persistence
 and atomic concurrent updates matter. Its counters are conservative limits,
 not actual billing. Model responses and support messages are not stored there.
 
-## Local serving and deployment limit
+## Local serving and public deployment
 
 Vite builds static assets; the Python process serves those assets and `/api`
 from one origin. Development uses Vite's local proxy. No browser secrets,
 remote database, task queue or GPU service is required.
 
-Hosting remains deferred until local review. The current loopback allowlist is
-deliberate and must be reviewed for a public host. Public inference additionally
-requires abuse controls and durable shared budget storage; multiple worker
-processes would need a shared concurrency mechanism. None is implied by this
-local milestone.
+Vercel hosts the Python 3.12 application and built frontend using `app.py`.
+That entry point forces public-demo mode: no credential loading, SQLite writes
+or provider requests, even if a live-enable environment variable is present.
+The public Host allowlist contains the canonical domain and Vercel-provided
+deployment domains; same-host HTTPS policy requests are accepted.
+
+Public visitors can inspect the study and recompute policy on saved outputs.
+Paid inference remains local-only. Public inference would require abuse controls
+and durable shared budget storage; multiple worker processes would also need a
+shared concurrency mechanism. Ephemeral serverless storage is not used as a
+spending-control database.

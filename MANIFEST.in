@@ -3,7 +3,7 @@ include app.py vercel.json .vercelignore .python-version .node-version
 recursive-include data *.jsonl *.md
 recursive-include results *.json
 recursive-include tools *.py
-recursive-include docs *.md
+recursive-include docs *.md *.png
 recursive-include experiments *.json
 include DESIGN.md design-contract.md implementation-handoff.md
 include web/package.json web/package-lock.json web/index.html web/vite.config.ts

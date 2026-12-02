@@ -3,12 +3,24 @@
 Evaluate changes to a support-triage LLM before release, using recorded quality,
 latency, cost, and failure evidence.
 
+**[Open the live dashboard](https://evalgate-slm.vercel.app)** · No sign-in required.
+
+![Live dashboard showing recorded quality comparisons and the release decision](docs/screenshots/overview-light.png)
+
+<details>
+<summary>Night mode</summary>
+
+![The same deployed dashboard in dark mode](docs/screenshots/overview-dark.png)
+
+</details>
+
 ## Status
 
 The CLI validates versioned synthetic support fixtures, records provider runs and
 applies a regression gate. The recorded Groq experiment completed 788 requests;
 the local dashboard supports inspection, comparisons, policy experiments and a
-bounded live playground. Public deployment is deferred pending local review. No fine-tuning, routing
+bounded local live playground. The public dashboard is deployed on Vercel;
+paid inference remains local-only. No fine-tuning, routing
 or production cost-saving claim is made.
 
 Foundation verification and the independent audit verdict are recorded in
@@ -72,7 +84,10 @@ and $0.05 of conservative daily reservations. Reservations persist in ignored
 Reservations are not bills. A custom message has no accuracy score; a matching
 recorded example gets a single-case label check, never a benchmark score. Live
 responses do not alter the recorded study. This is a local workbench; public live
-access needs a separate deployment review.
+access is deliberately disabled in the deployed demo.
+
+The [deployment guide](docs/deployment.md) records the production entry point,
+reproduction steps and public/local feature boundary.
 
 Frontend checks: `npm --prefix web run lint`, `npm --prefix web run format:check`
 and `npm --prefix web run build`. Development: start the Python server, then
@@ -140,3 +155,6 @@ This recomputes the recorded analysis without API keys or network requests.
 
 The [Phase 3 audit](docs/audits/phase-3.md) records independent recomputation,
 verification and remaining limitations.
+
+[Portfolio statements](docs/portfolio-evidence.md) retain the
+synthetic-data qualifier and the limits behind each measured result.
