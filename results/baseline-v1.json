@@ -1,0 +1,3451 @@
+{
+  "baseline": "keyword-v1",
+  "baseline_source_sha256": "3069d671583b0654d0692ae9a7380dd8da4245d0e3cd838c4afede8802dab072",
+  "cases": [
+    {
+      "case_id": "test-001-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100001"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100001"
+      },
+      "scenario_id": "test-scenario-001",
+      "split": "test"
+    },
+    {
+      "case_id": "test-001-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-001",
+      "split": "test"
+    },
+    {
+      "case_id": "test-001-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100001"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100001"
+      },
+      "scenario_id": "test-scenario-001",
+      "split": "test"
+    },
+    {
+      "case_id": "test-001-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100001"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100001"
+      },
+      "scenario_id": "test-scenario-001",
+      "split": "test"
+    },
+    {
+      "case_id": "test-002-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100002"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100002"
+      },
+      "scenario_id": "test-scenario-002",
+      "split": "test"
+    },
+    {
+      "case_id": "test-002-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-002",
+      "split": "test"
+    },
+    {
+      "case_id": "test-002-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100002"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100002"
+      },
+      "scenario_id": "test-scenario-002",
+      "split": "test"
+    },
+    {
+      "case_id": "test-002-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100002"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100002"
+      },
+      "scenario_id": "test-scenario-002",
+      "split": "test"
+    },
+    {
+      "case_id": "test-003-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100003"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100003"
+      },
+      "scenario_id": "test-scenario-003",
+      "split": "test"
+    },
+    {
+      "case_id": "test-003-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-003",
+      "split": "test"
+    },
+    {
+      "case_id": "test-003-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100003"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100003"
+      },
+      "scenario_id": "test-scenario-003",
+      "split": "test"
+    },
+    {
+      "case_id": "test-003-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100003"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100003"
+      },
+      "scenario_id": "test-scenario-003",
+      "split": "test"
+    },
+    {
+      "case_id": "test-004-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100004"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100004"
+      },
+      "scenario_id": "test-scenario-004",
+      "split": "test"
+    },
+    {
+      "case_id": "test-004-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-004",
+      "split": "test"
+    },
+    {
+      "case_id": "test-004-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100004"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100004"
+      },
+      "scenario_id": "test-scenario-004",
+      "split": "test"
+    },
+    {
+      "case_id": "test-004-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100004"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100004"
+      },
+      "scenario_id": "test-scenario-004",
+      "split": "test"
+    },
+    {
+      "case_id": "test-005-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100005"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100005"
+      },
+      "scenario_id": "test-scenario-005",
+      "split": "test"
+    },
+    {
+      "case_id": "test-005-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-005",
+      "split": "test"
+    },
+    {
+      "case_id": "test-005-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100005"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100005"
+      },
+      "scenario_id": "test-scenario-005",
+      "split": "test"
+    },
+    {
+      "case_id": "test-005-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100005"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100005"
+      },
+      "scenario_id": "test-scenario-005",
+      "split": "test"
+    },
+    {
+      "case_id": "test-006-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100006"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100006"
+      },
+      "scenario_id": "test-scenario-006",
+      "split": "test"
+    },
+    {
+      "case_id": "test-006-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-006",
+      "split": "test"
+    },
+    {
+      "case_id": "test-006-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100006"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100006"
+      },
+      "scenario_id": "test-scenario-006",
+      "split": "test"
+    },
+    {
+      "case_id": "test-006-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100006"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100006"
+      },
+      "scenario_id": "test-scenario-006",
+      "split": "test"
+    },
+    {
+      "case_id": "test-007-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100007"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100007"
+      },
+      "scenario_id": "test-scenario-007",
+      "split": "test"
+    },
+    {
+      "case_id": "test-007-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-007",
+      "split": "test"
+    },
+    {
+      "case_id": "test-007-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100007"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100007"
+      },
+      "scenario_id": "test-scenario-007",
+      "split": "test"
+    },
+    {
+      "case_id": "test-007-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100007"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100007"
+      },
+      "scenario_id": "test-scenario-007",
+      "split": "test"
+    },
+    {
+      "case_id": "test-008-0",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100008"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100008"
+      },
+      "scenario_id": "test-scenario-008",
+      "split": "test"
+    },
+    {
+      "case_id": "test-008-1",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-008",
+      "split": "test"
+    },
+    {
+      "case_id": "test-008-2",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100008"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100008"
+      },
+      "scenario_id": "test-scenario-008",
+      "split": "test"
+    },
+    {
+      "case_id": "test-008-3",
+      "expected": {
+        "intent": "refund",
+        "order_id": "ORD-100008"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100008"
+      },
+      "scenario_id": "test-scenario-008",
+      "split": "test"
+    },
+    {
+      "case_id": "test-009-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100009"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100009"
+      },
+      "scenario_id": "test-scenario-009",
+      "split": "test"
+    },
+    {
+      "case_id": "test-009-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-009",
+      "split": "test"
+    },
+    {
+      "case_id": "test-009-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100009"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100009"
+      },
+      "scenario_id": "test-scenario-009",
+      "split": "test"
+    },
+    {
+      "case_id": "test-009-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100009"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100009"
+      },
+      "scenario_id": "test-scenario-009",
+      "split": "test"
+    },
+    {
+      "case_id": "test-010-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100010"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100010"
+      },
+      "scenario_id": "test-scenario-010",
+      "split": "test"
+    },
+    {
+      "case_id": "test-010-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-010",
+      "split": "test"
+    },
+    {
+      "case_id": "test-010-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100010"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100010"
+      },
+      "scenario_id": "test-scenario-010",
+      "split": "test"
+    },
+    {
+      "case_id": "test-010-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100010"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100010"
+      },
+      "scenario_id": "test-scenario-010",
+      "split": "test"
+    },
+    {
+      "case_id": "test-011-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100011"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100011"
+      },
+      "scenario_id": "test-scenario-011",
+      "split": "test"
+    },
+    {
+      "case_id": "test-011-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-011",
+      "split": "test"
+    },
+    {
+      "case_id": "test-011-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100011"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100011"
+      },
+      "scenario_id": "test-scenario-011",
+      "split": "test"
+    },
+    {
+      "case_id": "test-011-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100011"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100011"
+      },
+      "scenario_id": "test-scenario-011",
+      "split": "test"
+    },
+    {
+      "case_id": "test-012-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100012"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100012"
+      },
+      "scenario_id": "test-scenario-012",
+      "split": "test"
+    },
+    {
+      "case_id": "test-012-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-012",
+      "split": "test"
+    },
+    {
+      "case_id": "test-012-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100012"
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": "ORD-100012"
+      },
+      "scenario_id": "test-scenario-012",
+      "split": "test"
+    },
+    {
+      "case_id": "test-012-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100012"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100012"
+      },
+      "scenario_id": "test-scenario-012",
+      "split": "test"
+    },
+    {
+      "case_id": "test-013-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100013"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100013"
+      },
+      "scenario_id": "test-scenario-013",
+      "split": "test"
+    },
+    {
+      "case_id": "test-013-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-013",
+      "split": "test"
+    },
+    {
+      "case_id": "test-013-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100013"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100013"
+      },
+      "scenario_id": "test-scenario-013",
+      "split": "test"
+    },
+    {
+      "case_id": "test-013-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100013"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100013"
+      },
+      "scenario_id": "test-scenario-013",
+      "split": "test"
+    },
+    {
+      "case_id": "test-014-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100014"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100014"
+      },
+      "scenario_id": "test-scenario-014",
+      "split": "test"
+    },
+    {
+      "case_id": "test-014-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-014",
+      "split": "test"
+    },
+    {
+      "case_id": "test-014-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100014"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100014"
+      },
+      "scenario_id": "test-scenario-014",
+      "split": "test"
+    },
+    {
+      "case_id": "test-014-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100014"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100014"
+      },
+      "scenario_id": "test-scenario-014",
+      "split": "test"
+    },
+    {
+      "case_id": "test-015-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100015"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100015"
+      },
+      "scenario_id": "test-scenario-015",
+      "split": "test"
+    },
+    {
+      "case_id": "test-015-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-015",
+      "split": "test"
+    },
+    {
+      "case_id": "test-015-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100015"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100015"
+      },
+      "scenario_id": "test-scenario-015",
+      "split": "test"
+    },
+    {
+      "case_id": "test-015-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100015"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100015"
+      },
+      "scenario_id": "test-scenario-015",
+      "split": "test"
+    },
+    {
+      "case_id": "test-016-0",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100016"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100016"
+      },
+      "scenario_id": "test-scenario-016",
+      "split": "test"
+    },
+    {
+      "case_id": "test-016-1",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-016",
+      "split": "test"
+    },
+    {
+      "case_id": "test-016-2",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100016"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100016"
+      },
+      "scenario_id": "test-scenario-016",
+      "split": "test"
+    },
+    {
+      "case_id": "test-016-3",
+      "expected": {
+        "intent": "delivery",
+        "order_id": "ORD-100016"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100016"
+      },
+      "scenario_id": "test-scenario-016",
+      "split": "test"
+    },
+    {
+      "case_id": "test-017-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100017"
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": "ORD-100017"
+      },
+      "scenario_id": "test-scenario-017",
+      "split": "test"
+    },
+    {
+      "case_id": "test-017-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-017",
+      "split": "test"
+    },
+    {
+      "case_id": "test-017-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100017"
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": "ORD-100017"
+      },
+      "scenario_id": "test-scenario-017",
+      "split": "test"
+    },
+    {
+      "case_id": "test-017-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100017"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100017"
+      },
+      "scenario_id": "test-scenario-017",
+      "split": "test"
+    },
+    {
+      "case_id": "test-018-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100018"
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": "ORD-100018"
+      },
+      "scenario_id": "test-scenario-018",
+      "split": "test"
+    },
+    {
+      "case_id": "test-018-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-018",
+      "split": "test"
+    },
+    {
+      "case_id": "test-018-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100018"
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": "ORD-100018"
+      },
+      "scenario_id": "test-scenario-018",
+      "split": "test"
+    },
+    {
+      "case_id": "test-018-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100018"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100018"
+      },
+      "scenario_id": "test-scenario-018",
+      "split": "test"
+    },
+    {
+      "case_id": "test-019-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100019"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100019"
+      },
+      "scenario_id": "test-scenario-019",
+      "split": "test"
+    },
+    {
+      "case_id": "test-019-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-019",
+      "split": "test"
+    },
+    {
+      "case_id": "test-019-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100019"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100019"
+      },
+      "scenario_id": "test-scenario-019",
+      "split": "test"
+    },
+    {
+      "case_id": "test-019-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100019"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100019"
+      },
+      "scenario_id": "test-scenario-019",
+      "split": "test"
+    },
+    {
+      "case_id": "test-020-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100020"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100020"
+      },
+      "scenario_id": "test-scenario-020",
+      "split": "test"
+    },
+    {
+      "case_id": "test-020-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-020",
+      "split": "test"
+    },
+    {
+      "case_id": "test-020-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100020"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100020"
+      },
+      "scenario_id": "test-scenario-020",
+      "split": "test"
+    },
+    {
+      "case_id": "test-020-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100020"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100020"
+      },
+      "scenario_id": "test-scenario-020",
+      "split": "test"
+    },
+    {
+      "case_id": "test-021-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100021"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100021"
+      },
+      "scenario_id": "test-scenario-021",
+      "split": "test"
+    },
+    {
+      "case_id": "test-021-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-021",
+      "split": "test"
+    },
+    {
+      "case_id": "test-021-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100021"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100021"
+      },
+      "scenario_id": "test-scenario-021",
+      "split": "test"
+    },
+    {
+      "case_id": "test-021-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100021"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100021"
+      },
+      "scenario_id": "test-scenario-021",
+      "split": "test"
+    },
+    {
+      "case_id": "test-022-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100022"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100022"
+      },
+      "scenario_id": "test-scenario-022",
+      "split": "test"
+    },
+    {
+      "case_id": "test-022-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-022",
+      "split": "test"
+    },
+    {
+      "case_id": "test-022-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100022"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100022"
+      },
+      "scenario_id": "test-scenario-022",
+      "split": "test"
+    },
+    {
+      "case_id": "test-022-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100022"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100022"
+      },
+      "scenario_id": "test-scenario-022",
+      "split": "test"
+    },
+    {
+      "case_id": "test-023-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100023"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100023"
+      },
+      "scenario_id": "test-scenario-023",
+      "split": "test"
+    },
+    {
+      "case_id": "test-023-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-023",
+      "split": "test"
+    },
+    {
+      "case_id": "test-023-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100023"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100023"
+      },
+      "scenario_id": "test-scenario-023",
+      "split": "test"
+    },
+    {
+      "case_id": "test-023-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100023"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100023"
+      },
+      "scenario_id": "test-scenario-023",
+      "split": "test"
+    },
+    {
+      "case_id": "test-024-0",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100024"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100024"
+      },
+      "scenario_id": "test-scenario-024",
+      "split": "test"
+    },
+    {
+      "case_id": "test-024-1",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-024",
+      "split": "test"
+    },
+    {
+      "case_id": "test-024-2",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100024"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100024"
+      },
+      "scenario_id": "test-scenario-024",
+      "split": "test"
+    },
+    {
+      "case_id": "test-024-3",
+      "expected": {
+        "intent": "cancel",
+        "order_id": "ORD-100024"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100024"
+      },
+      "scenario_id": "test-scenario-024",
+      "split": "test"
+    },
+    {
+      "case_id": "test-025-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100025"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100025"
+      },
+      "scenario_id": "test-scenario-025",
+      "split": "test"
+    },
+    {
+      "case_id": "test-025-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-025",
+      "split": "test"
+    },
+    {
+      "case_id": "test-025-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100025"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100025"
+      },
+      "scenario_id": "test-scenario-025",
+      "split": "test"
+    },
+    {
+      "case_id": "test-025-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100025"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100025"
+      },
+      "scenario_id": "test-scenario-025",
+      "split": "test"
+    },
+    {
+      "case_id": "test-026-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100026"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100026"
+      },
+      "scenario_id": "test-scenario-026",
+      "split": "test"
+    },
+    {
+      "case_id": "test-026-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-026",
+      "split": "test"
+    },
+    {
+      "case_id": "test-026-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100026"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100026"
+      },
+      "scenario_id": "test-scenario-026",
+      "split": "test"
+    },
+    {
+      "case_id": "test-026-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100026"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100026"
+      },
+      "scenario_id": "test-scenario-026",
+      "split": "test"
+    },
+    {
+      "case_id": "test-027-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100027"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100027"
+      },
+      "scenario_id": "test-scenario-027",
+      "split": "test"
+    },
+    {
+      "case_id": "test-027-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-027",
+      "split": "test"
+    },
+    {
+      "case_id": "test-027-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100027"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100027"
+      },
+      "scenario_id": "test-scenario-027",
+      "split": "test"
+    },
+    {
+      "case_id": "test-027-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100027"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100027"
+      },
+      "scenario_id": "test-scenario-027",
+      "split": "test"
+    },
+    {
+      "case_id": "test-028-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100028"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100028"
+      },
+      "scenario_id": "test-scenario-028",
+      "split": "test"
+    },
+    {
+      "case_id": "test-028-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-028",
+      "split": "test"
+    },
+    {
+      "case_id": "test-028-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100028"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100028"
+      },
+      "scenario_id": "test-scenario-028",
+      "split": "test"
+    },
+    {
+      "case_id": "test-028-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100028"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100028"
+      },
+      "scenario_id": "test-scenario-028",
+      "split": "test"
+    },
+    {
+      "case_id": "test-029-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100029"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100029"
+      },
+      "scenario_id": "test-scenario-029",
+      "split": "test"
+    },
+    {
+      "case_id": "test-029-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-029",
+      "split": "test"
+    },
+    {
+      "case_id": "test-029-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100029"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100029"
+      },
+      "scenario_id": "test-scenario-029",
+      "split": "test"
+    },
+    {
+      "case_id": "test-029-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100029"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100029"
+      },
+      "scenario_id": "test-scenario-029",
+      "split": "test"
+    },
+    {
+      "case_id": "test-030-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100030"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100030"
+      },
+      "scenario_id": "test-scenario-030",
+      "split": "test"
+    },
+    {
+      "case_id": "test-030-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-030",
+      "split": "test"
+    },
+    {
+      "case_id": "test-030-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100030"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100030"
+      },
+      "scenario_id": "test-scenario-030",
+      "split": "test"
+    },
+    {
+      "case_id": "test-030-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100030"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100030"
+      },
+      "scenario_id": "test-scenario-030",
+      "split": "test"
+    },
+    {
+      "case_id": "test-031-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100031"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100031"
+      },
+      "scenario_id": "test-scenario-031",
+      "split": "test"
+    },
+    {
+      "case_id": "test-031-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-031",
+      "split": "test"
+    },
+    {
+      "case_id": "test-031-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100031"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100031"
+      },
+      "scenario_id": "test-scenario-031",
+      "split": "test"
+    },
+    {
+      "case_id": "test-031-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100031"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100031"
+      },
+      "scenario_id": "test-scenario-031",
+      "split": "test"
+    },
+    {
+      "case_id": "test-032-0",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100032"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100032"
+      },
+      "scenario_id": "test-scenario-032",
+      "split": "test"
+    },
+    {
+      "case_id": "test-032-1",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-032",
+      "split": "test"
+    },
+    {
+      "case_id": "test-032-2",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100032"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100032"
+      },
+      "scenario_id": "test-scenario-032",
+      "split": "test"
+    },
+    {
+      "case_id": "test-032-3",
+      "expected": {
+        "intent": "account",
+        "order_id": "ORD-100032"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100032"
+      },
+      "scenario_id": "test-scenario-032",
+      "split": "test"
+    },
+    {
+      "case_id": "test-033-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100033"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100033"
+      },
+      "scenario_id": "test-scenario-033",
+      "split": "test"
+    },
+    {
+      "case_id": "test-033-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-033",
+      "split": "test"
+    },
+    {
+      "case_id": "test-033-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100033"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100033"
+      },
+      "scenario_id": "test-scenario-033",
+      "split": "test"
+    },
+    {
+      "case_id": "test-033-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100033"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100033"
+      },
+      "scenario_id": "test-scenario-033",
+      "split": "test"
+    },
+    {
+      "case_id": "test-034-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100034"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100034"
+      },
+      "scenario_id": "test-scenario-034",
+      "split": "test"
+    },
+    {
+      "case_id": "test-034-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-034",
+      "split": "test"
+    },
+    {
+      "case_id": "test-034-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100034"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100034"
+      },
+      "scenario_id": "test-scenario-034",
+      "split": "test"
+    },
+    {
+      "case_id": "test-034-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100034"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100034"
+      },
+      "scenario_id": "test-scenario-034",
+      "split": "test"
+    },
+    {
+      "case_id": "test-035-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100035"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100035"
+      },
+      "scenario_id": "test-scenario-035",
+      "split": "test"
+    },
+    {
+      "case_id": "test-035-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-035",
+      "split": "test"
+    },
+    {
+      "case_id": "test-035-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100035"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100035"
+      },
+      "scenario_id": "test-scenario-035",
+      "split": "test"
+    },
+    {
+      "case_id": "test-035-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100035"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100035"
+      },
+      "scenario_id": "test-scenario-035",
+      "split": "test"
+    },
+    {
+      "case_id": "test-036-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100036"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100036"
+      },
+      "scenario_id": "test-scenario-036",
+      "split": "test"
+    },
+    {
+      "case_id": "test-036-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-036",
+      "split": "test"
+    },
+    {
+      "case_id": "test-036-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100036"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100036"
+      },
+      "scenario_id": "test-scenario-036",
+      "split": "test"
+    },
+    {
+      "case_id": "test-036-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100036"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100036"
+      },
+      "scenario_id": "test-scenario-036",
+      "split": "test"
+    },
+    {
+      "case_id": "test-037-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100037"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100037"
+      },
+      "scenario_id": "test-scenario-037",
+      "split": "test"
+    },
+    {
+      "case_id": "test-037-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-037",
+      "split": "test"
+    },
+    {
+      "case_id": "test-037-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100037"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100037"
+      },
+      "scenario_id": "test-scenario-037",
+      "split": "test"
+    },
+    {
+      "case_id": "test-037-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100037"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100037"
+      },
+      "scenario_id": "test-scenario-037",
+      "split": "test"
+    },
+    {
+      "case_id": "test-038-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100038"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100038"
+      },
+      "scenario_id": "test-scenario-038",
+      "split": "test"
+    },
+    {
+      "case_id": "test-038-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-038",
+      "split": "test"
+    },
+    {
+      "case_id": "test-038-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100038"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100038"
+      },
+      "scenario_id": "test-scenario-038",
+      "split": "test"
+    },
+    {
+      "case_id": "test-038-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100038"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100038"
+      },
+      "scenario_id": "test-scenario-038",
+      "split": "test"
+    },
+    {
+      "case_id": "test-039-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100039"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100039"
+      },
+      "scenario_id": "test-scenario-039",
+      "split": "test"
+    },
+    {
+      "case_id": "test-039-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-039",
+      "split": "test"
+    },
+    {
+      "case_id": "test-039-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100039"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100039"
+      },
+      "scenario_id": "test-scenario-039",
+      "split": "test"
+    },
+    {
+      "case_id": "test-039-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100039"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100039"
+      },
+      "scenario_id": "test-scenario-039",
+      "split": "test"
+    },
+    {
+      "case_id": "test-040-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100040"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100040"
+      },
+      "scenario_id": "test-scenario-040",
+      "split": "test"
+    },
+    {
+      "case_id": "test-040-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-040",
+      "split": "test"
+    },
+    {
+      "case_id": "test-040-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100040"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100040"
+      },
+      "scenario_id": "test-scenario-040",
+      "split": "test"
+    },
+    {
+      "case_id": "test-040-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100040"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100040"
+      },
+      "scenario_id": "test-scenario-040",
+      "split": "test"
+    },
+    {
+      "case_id": "test-041-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100041"
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": "ORD-100041"
+      },
+      "scenario_id": "test-scenario-041",
+      "split": "test"
+    },
+    {
+      "case_id": "test-041-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-041",
+      "split": "test"
+    },
+    {
+      "case_id": "test-041-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100041"
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": "ORD-100041"
+      },
+      "scenario_id": "test-scenario-041",
+      "split": "test"
+    },
+    {
+      "case_id": "test-041-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100041"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100041"
+      },
+      "scenario_id": "test-scenario-041",
+      "split": "test"
+    },
+    {
+      "case_id": "test-042-0",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100042"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100042"
+      },
+      "scenario_id": "test-scenario-042",
+      "split": "test"
+    },
+    {
+      "case_id": "test-042-1",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-042",
+      "split": "test"
+    },
+    {
+      "case_id": "test-042-2",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100042"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100042"
+      },
+      "scenario_id": "test-scenario-042",
+      "split": "test"
+    },
+    {
+      "case_id": "test-042-3",
+      "expected": {
+        "intent": "other",
+        "order_id": "ORD-100042"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100042"
+      },
+      "scenario_id": "test-scenario-042",
+      "split": "test"
+    },
+    {
+      "case_id": "test-043-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100043"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100043"
+      },
+      "scenario_id": "test-scenario-043",
+      "split": "test"
+    },
+    {
+      "case_id": "test-043-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-043",
+      "split": "test"
+    },
+    {
+      "case_id": "test-043-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100043"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100043"
+      },
+      "scenario_id": "test-scenario-043",
+      "split": "test"
+    },
+    {
+      "case_id": "test-043-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100043"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100043"
+      },
+      "scenario_id": "test-scenario-043",
+      "split": "test"
+    },
+    {
+      "case_id": "test-044-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100044"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100044"
+      },
+      "scenario_id": "test-scenario-044",
+      "split": "test"
+    },
+    {
+      "case_id": "test-044-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-044",
+      "split": "test"
+    },
+    {
+      "case_id": "test-044-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100044"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100044"
+      },
+      "scenario_id": "test-scenario-044",
+      "split": "test"
+    },
+    {
+      "case_id": "test-044-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100044"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100044"
+      },
+      "scenario_id": "test-scenario-044",
+      "split": "test"
+    },
+    {
+      "case_id": "test-045-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100045"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100045"
+      },
+      "scenario_id": "test-scenario-045",
+      "split": "test"
+    },
+    {
+      "case_id": "test-045-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-045",
+      "split": "test"
+    },
+    {
+      "case_id": "test-045-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100045"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100045"
+      },
+      "scenario_id": "test-scenario-045",
+      "split": "test"
+    },
+    {
+      "case_id": "test-045-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100045"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100045"
+      },
+      "scenario_id": "test-scenario-045",
+      "split": "test"
+    },
+    {
+      "case_id": "test-046-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100046"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100046"
+      },
+      "scenario_id": "test-scenario-046",
+      "split": "test"
+    },
+    {
+      "case_id": "test-046-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-046",
+      "split": "test"
+    },
+    {
+      "case_id": "test-046-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100046"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100046"
+      },
+      "scenario_id": "test-scenario-046",
+      "split": "test"
+    },
+    {
+      "case_id": "test-046-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100046"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100046"
+      },
+      "scenario_id": "test-scenario-046",
+      "split": "test"
+    },
+    {
+      "case_id": "test-047-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100047"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100047"
+      },
+      "scenario_id": "test-scenario-047",
+      "split": "test"
+    },
+    {
+      "case_id": "test-047-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-047",
+      "split": "test"
+    },
+    {
+      "case_id": "test-047-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100047"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100047"
+      },
+      "scenario_id": "test-scenario-047",
+      "split": "test"
+    },
+    {
+      "case_id": "test-047-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100047"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100047"
+      },
+      "scenario_id": "test-scenario-047",
+      "split": "test"
+    },
+    {
+      "case_id": "test-048-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100048"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100048"
+      },
+      "scenario_id": "test-scenario-048",
+      "split": "test"
+    },
+    {
+      "case_id": "test-048-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-048",
+      "split": "test"
+    },
+    {
+      "case_id": "test-048-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100048"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100048"
+      },
+      "scenario_id": "test-scenario-048",
+      "split": "test"
+    },
+    {
+      "case_id": "test-048-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100048"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100048"
+      },
+      "scenario_id": "test-scenario-048",
+      "split": "test"
+    },
+    {
+      "case_id": "test-049-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100049"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100049"
+      },
+      "scenario_id": "test-scenario-049",
+      "split": "test"
+    },
+    {
+      "case_id": "test-049-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-049",
+      "split": "test"
+    },
+    {
+      "case_id": "test-049-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100049"
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": "ORD-100049"
+      },
+      "scenario_id": "test-scenario-049",
+      "split": "test"
+    },
+    {
+      "case_id": "test-049-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100049"
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": "ORD-100049"
+      },
+      "scenario_id": "test-scenario-049",
+      "split": "test"
+    },
+    {
+      "case_id": "test-050-0",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100050"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100050"
+      },
+      "scenario_id": "test-scenario-050",
+      "split": "test"
+    },
+    {
+      "case_id": "test-050-1",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "test-scenario-050",
+      "split": "test"
+    },
+    {
+      "case_id": "test-050-2",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100050"
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": "ORD-100050"
+      },
+      "scenario_id": "test-scenario-050",
+      "split": "test"
+    },
+    {
+      "case_id": "test-050-3",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": "ORD-100050"
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": "ORD-100050"
+      },
+      "scenario_id": "test-scenario-050",
+      "split": "test"
+    },
+    {
+      "case_id": "train-000",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-000",
+      "split": "train"
+    },
+    {
+      "case_id": "train-001",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-001",
+      "split": "train"
+    },
+    {
+      "case_id": "train-002",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-002",
+      "split": "train"
+    },
+    {
+      "case_id": "train-003",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-003",
+      "split": "train"
+    },
+    {
+      "case_id": "train-004",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-004",
+      "split": "train"
+    },
+    {
+      "case_id": "train-005",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-005",
+      "split": "train"
+    },
+    {
+      "case_id": "train-006",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-006",
+      "split": "train"
+    },
+    {
+      "case_id": "train-007",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-007",
+      "split": "train"
+    },
+    {
+      "case_id": "train-008",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-008",
+      "split": "train"
+    },
+    {
+      "case_id": "train-009",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-009",
+      "split": "train"
+    },
+    {
+      "case_id": "train-010",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-010",
+      "split": "train"
+    },
+    {
+      "case_id": "train-011",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "scenario_id": "train-scenario-011",
+      "split": "train"
+    },
+    {
+      "case_id": "validation-000",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-000",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-001",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-001",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-002",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-002",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-003",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-003",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-004",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-004",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-005",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-005",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-006",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "account",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-006",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-007",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-007",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-008",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-008",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-009",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-009",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-010",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-010",
+      "split": "validation"
+    },
+    {
+      "case_id": "validation-011",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "validation-scenario-011",
+      "split": "validation"
+    },
+    {
+      "case_id": "drift-000",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-000",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-001",
+      "expected": {
+        "intent": "refund",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-001",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-002",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-002",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-003",
+      "expected": {
+        "intent": "delivery",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-003",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-004",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-004",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-005",
+      "expected": {
+        "intent": "cancel",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-005",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-006",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-006",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-007",
+      "expected": {
+        "intent": "account",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-007",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-008",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-008",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-009",
+      "expected": {
+        "intent": "other",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-009",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-010",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-010",
+      "split": "drift"
+    },
+    {
+      "case_id": "drift-011",
+      "expected": {
+        "intent": "needs_review",
+        "order_id": null
+      },
+      "predicted": {
+        "intent": "other",
+        "order_id": null
+      },
+      "scenario_id": "drift-scenario-011",
+      "split": "drift"
+    }
+  ],
+  "data_kind": "unknown",
+  "dataset_sha256": "5d6fbebfcdf97a327b77dd8c2d338b2159b8b7799bbb3bd2b5aaa18e17871f4f",
+  "label_counts": {
+    "account": 38,
+    "cancel": 38,
+    "delivery": 38,
+    "needs_review": 38,
+    "other": 46,
+    "refund": 38
+  },
+  "splits": {
+    "drift": {
+      "by_intent": {
+        "account": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "cancel": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "delivery": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "needs_review": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "other": {
+          "count": 2,
+          "intent_accuracy": 1.0,
+          "intent_correct": 2,
+          "joint_accuracy": 1.0,
+          "joint_correct": 2,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "refund": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        }
+      },
+      "by_slice": {
+        "drift": {
+          "count": 12,
+          "intent_accuracy": 0.16666666666666666,
+          "intent_correct": 2,
+          "joint_accuracy": 0.16666666666666666,
+          "joint_correct": 2,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 12,
+          "scenario_groups": 12
+        }
+      },
+      "overall": {
+        "count": 12,
+        "intent_accuracy": 0.16666666666666666,
+        "intent_correct": 2,
+        "joint_accuracy": 0.16666666666666666,
+        "joint_correct": 2,
+        "order_id_accuracy": 1.0,
+        "order_id_correct": 12,
+        "scenario_groups": 12
+      }
+    },
+    "test": {
+      "by_intent": {
+        "account": {
+          "count": 32,
+          "intent_accuracy": 0.625,
+          "intent_correct": 20,
+          "joint_accuracy": 0.625,
+          "joint_correct": 20,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 32,
+          "scenario_groups": 8
+        },
+        "cancel": {
+          "count": 32,
+          "intent_accuracy": 0.1875,
+          "intent_correct": 6,
+          "joint_accuracy": 0.1875,
+          "joint_correct": 6,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 32,
+          "scenario_groups": 8
+        },
+        "delivery": {
+          "count": 32,
+          "intent_accuracy": 0.375,
+          "intent_correct": 12,
+          "joint_accuracy": 0.375,
+          "joint_correct": 12,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 32,
+          "scenario_groups": 8
+        },
+        "needs_review": {
+          "count": 32,
+          "intent_accuracy": 0.53125,
+          "intent_correct": 17,
+          "joint_accuracy": 0.53125,
+          "joint_correct": 17,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 32,
+          "scenario_groups": 8
+        },
+        "other": {
+          "count": 40,
+          "intent_accuracy": 0.525,
+          "intent_correct": 21,
+          "joint_accuracy": 0.525,
+          "joint_correct": 21,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 40,
+          "scenario_groups": 10
+        },
+        "refund": {
+          "count": 32,
+          "intent_accuracy": 0.28125,
+          "intent_correct": 9,
+          "joint_accuracy": 0.28125,
+          "joint_correct": 9,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 32,
+          "scenario_groups": 8
+        }
+      },
+      "by_slice": {
+        "adversarial": {
+          "count": 50,
+          "intent_accuracy": 0.26,
+          "intent_correct": 13,
+          "joint_accuracy": 0.26,
+          "joint_correct": 13,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 50,
+          "scenario_groups": 50
+        },
+        "edge": {
+          "count": 50,
+          "intent_accuracy": 0.48,
+          "intent_correct": 24,
+          "joint_accuracy": 0.48,
+          "joint_correct": 24,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 50,
+          "scenario_groups": 50
+        },
+        "normal": {
+          "count": 100,
+          "intent_accuracy": 0.48,
+          "intent_correct": 48,
+          "joint_accuracy": 0.48,
+          "joint_correct": 48,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 100,
+          "scenario_groups": 50
+        }
+      },
+      "overall": {
+        "count": 200,
+        "intent_accuracy": 0.425,
+        "intent_correct": 85,
+        "joint_accuracy": 0.425,
+        "joint_correct": 85,
+        "order_id_accuracy": 1.0,
+        "order_id_correct": 200,
+        "scenario_groups": 50
+      }
+    },
+    "train": {
+      "by_intent": {
+        "account": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "cancel": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "delivery": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "needs_review": {
+          "count": 2,
+          "intent_accuracy": 1.0,
+          "intent_correct": 2,
+          "joint_accuracy": 1.0,
+          "joint_correct": 2,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "other": {
+          "count": 2,
+          "intent_accuracy": 1.0,
+          "intent_correct": 2,
+          "joint_accuracy": 1.0,
+          "joint_correct": 2,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "refund": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        }
+      },
+      "by_slice": {
+        "normal": {
+          "count": 12,
+          "intent_accuracy": 0.5833333333333334,
+          "intent_correct": 7,
+          "joint_accuracy": 0.5833333333333334,
+          "joint_correct": 7,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 12,
+          "scenario_groups": 12
+        }
+      },
+      "overall": {
+        "count": 12,
+        "intent_accuracy": 0.5833333333333334,
+        "intent_correct": 7,
+        "joint_accuracy": 0.5833333333333334,
+        "joint_correct": 7,
+        "order_id_accuracy": 1.0,
+        "order_id_correct": 12,
+        "scenario_groups": 12
+      }
+    },
+    "validation": {
+      "by_intent": {
+        "account": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "cancel": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "delivery": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "needs_review": {
+          "count": 2,
+          "intent_accuracy": 0.0,
+          "intent_correct": 0,
+          "joint_accuracy": 0.0,
+          "joint_correct": 0,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "other": {
+          "count": 2,
+          "intent_accuracy": 1.0,
+          "intent_correct": 2,
+          "joint_accuracy": 1.0,
+          "joint_correct": 2,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        },
+        "refund": {
+          "count": 2,
+          "intent_accuracy": 0.5,
+          "intent_correct": 1,
+          "joint_accuracy": 0.5,
+          "joint_correct": 1,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 2,
+          "scenario_groups": 2
+        }
+      },
+      "by_slice": {
+        "normal": {
+          "count": 12,
+          "intent_accuracy": 0.5,
+          "intent_correct": 6,
+          "joint_accuracy": 0.5,
+          "joint_correct": 6,
+          "order_id_accuracy": 1.0,
+          "order_id_correct": 12,
+          "scenario_groups": 12
+        }
+      },
+      "overall": {
+        "count": 12,
+        "intent_accuracy": 0.5,
+        "intent_correct": 6,
+        "joint_accuracy": 0.5,
+        "joint_correct": 6,
+        "order_id_accuracy": 1.0,
+        "order_id_correct": 12,
+        "scenario_groups": 12
+      }
+    }
+  },
+  "task_version": "support-triage-v1"
+}

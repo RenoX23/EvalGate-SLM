@@ -5,9 +5,10 @@ latency, cost, and failure evidence.
 
 ## Status
 
-Foundation verified locally and in hosted CI. The installed CLI currently provides help and version
-information. Dataset, evaluation runner, model comparisons, dashboard, and deployment
-are planned; no model-quality or cost-saving results are claimed.
+Foundation verified locally and in hosted CI. The CLI now validates versioned
+synthetic support fixtures and scores a deterministic rules baseline. Model
+comparisons, regression gates, dashboard, and deployment are planned; no model-quality
+or cost-saving results are claimed.
 
 Foundation verification and the independent audit verdict are recorded in
 [the Phase 0 audit](docs/audits/phase-0.md).
@@ -26,6 +27,7 @@ Activate with `.venv\Scripts\Activate.ps1` on PowerShell or
 ```sh
 python -m pip install -e ".[dev]"
 python -m evalgate --help
+python -m evalgate baseline --dataset data/support-v1.jsonl
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy
@@ -49,3 +51,12 @@ routing experiments depend on suitable data, compute, and measurable confidence.
 
 Local planning documents and environment files are ignored by Git. Never put
 credentials in source code, datasets, logs, or evaluation artifacts.
+
+## Evaluation fixtures
+
+The [task contract](docs/task.md) defines labels, extraction rules and metrics.
+The [data card](data/README.md) explains provenance and limits: the 200 held-out
+synthetic rows represent 50 scenario groups, with separate development, validation
+and drift sets. They are pipeline fixtures, not a production benchmark or adequate
+fine-tuning data. The keyword baseline deliberately misses paraphrases, negation
+and instruction overrides. Its results are recorded in `results/baseline-v1.json`.
