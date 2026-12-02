@@ -117,17 +117,20 @@ def create_app(
     live_enabled: bool | None = None,
     budget_path: Path | None = None,
     study: Study | None = None,
+    public_demo: bool = False,
+    allowed_hosts: list[str] | None = None,
 ) -> FastAPI:
     """Serve the approved local workbench; live use is explicitly enabled by operator."""
     project = (root or Path(os.environ.get("EVALGATE_ROOT", "."))).resolve()
     study = study or Study(project)
-    live = (
+    live = not public_demo and (
         live_enabled if live_enabled is not None else os.environ.get("EVALGATE_ENABLE_LIVE") == "1"
     )
-    budget = LiveBudget(budget_path or project / "runtime/playground.sqlite3")
+    budget = LiveBudget(budget_path or project / "runtime/playground.sqlite3") if live else None
     live_lock = Lock()
     app = FastAPI(title="EvalGate Observatory", docs_url=None, redoc_url=None)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]"])
+    hosts = allowed_hosts or ["localhost", "127.0.0.1", "[::1]"]
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
     @app.middleware("http")
     async def local_origin(request: Request, call_next: Any) -> Any:
@@ -136,7 +139,7 @@ def create_app(
         if request.method not in {"GET", "HEAD", "OPTIONS"} and origin is not None:
             try:
                 source = urlsplit(origin)
-                allowed = (
+                local = (
                     source.scheme == "http"
                     and source.hostname in {"localhost", "127.0.0.1", "::1"}
                     and (source.port or 80) in {request.url.port or 80, 5173}
@@ -144,6 +147,17 @@ def create_app(
                     and not source.query
                     and not source.fragment
                 )
+                hosted = (
+                    public_demo
+                    and source.scheme == "https"
+                    and source.netloc == request.headers.get("host")
+                    and source.hostname in hosts
+                    and source.path == ""
+                    and not source.query
+                    and not source.fragment
+                    and source.username is None
+                )
+                allowed = local or hosted
             except ValueError:
                 allowed = False
             if not allowed:
@@ -214,7 +228,8 @@ def create_app(
                 configured = False
         return {
             "enabled": live and configured,
-            "budget": budget.status(),
+            "budget": budget.status() if budget else None,
+            "public_demo": public_demo,
             "models": list(PRICING),
             "max_message_chars": 8000,
             "note": "Local single-case experiment; never changes the recorded benchmark.",
@@ -222,7 +237,7 @@ def create_app(
 
     @app.post("/api/playground")
     def playground(body: LiveRequest) -> dict[str, Any]:
-        if not live:
+        if not live or budget is None:
             raise HTTPException(503, "Live requests are disabled by the local operator")
         if not body.message.strip():
             raise HTTPException(422, "Enter a support message")

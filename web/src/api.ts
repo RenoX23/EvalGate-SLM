@@ -81,7 +81,8 @@ export type Budget = {
 };
 export type PlaygroundConfig = {
   enabled: boolean;
-  budget: Budget;
+  public_demo: boolean;
+  budget: Budget | null;
   models: string[];
   note: string;
 };

@@ -197,6 +197,62 @@ def test_invalid_reservation_rejected(tmp_path: Path, value: float) -> None:
         LiveBudget(tmp_path / "budget.db").reserve(value)
 
 
+def test_public_demo_cannot_enable_inference_or_write_budget(
+    study: Study, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def forbidden(*args: object, **kwargs: object) -> None:
+        raise AssertionError("public demo touched a credential, provider or writable budget")
+
+    monkeypatch.setenv("EVALGATE_ENABLE_LIVE", "1")
+    monkeypatch.setattr("evalgate.dashboard.groq_api_key", forbidden)
+    monkeypatch.setattr("evalgate.dashboard.GroqProvider", forbidden)
+    monkeypatch.setattr("evalgate.dashboard.LiveBudget", forbidden)
+    client = TestClient(
+        create_app(
+            ROOT,
+            True,
+            tmp_path / "must-not-exist.db",
+            study,
+            public_demo=True,
+            allowed_hosts=["evalgate-slm.vercel.app"],
+        ),
+        base_url="https://evalgate-slm.vercel.app",
+    )
+    config = client.get("/api/playground").json()
+    assert config["public_demo"] and not config["enabled"]
+    assert config["budget"] is None
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/study").status_code == 200
+    assert (
+        client.post(
+            "/api/playground",
+            json={"model": "openai/gpt-oss-20b", "prompt": "v1", "message": "test"},
+        ).status_code
+        == 503
+    )
+    assert not (tmp_path / "must-not-exist.db").exists()
+    body = {"baseline": "rules-test", "candidate": "120b-v1-test"}
+    assert client.post(
+        "/api/gate", json=body, headers={"origin": "https://evalgate-slm.vercel.app"}
+    ).json()["passed"]
+    assert (
+        client.post(
+            "/api/gate", json=body, headers={"origin": "https://attacker.example"}
+        ).status_code
+        == 403
+    )
+    assert client.get("/api/health", headers={"host": "other.vercel.app"}).status_code == 400
+
+
+def test_disabled_mode_does_not_report_fabricated_zero_usage(study: Study, tmp_path: Path) -> None:
+    path = tmp_path / "existing.db"
+    budget = LiveBudget(path)
+    assert budget.reserve(0.01)
+    client = TestClient(create_app(ROOT, False, path, study), base_url="http://localhost")
+    assert client.get("/api/playground").json()["budget"] is None
+    assert budget.status()["requests_used"] == 1
+
+
 @pytest.mark.parametrize(
     "headers",
     [

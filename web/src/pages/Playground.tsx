@@ -166,8 +166,14 @@ function Playground({ study }: { study: Study }) {
           </details>
           {!config?.enabled && (
             <Notice tone="warning">
-              Enable bounded live requests by starting the local server with{" "}
-              <code>--live</code>. The key remains on the server.
+              {config?.public_demo ? (
+                "Live model requests are available in the local application. This public demo keeps comparisons and policy experiments open without spending provider credits. Run locally with --live to try your own message."
+              ) : (
+                <>
+                  Enable bounded live requests by starting the local server with{" "}
+                  <code>--live</code>. The key remains on the server.
+                </>
+              )}
             </Notice>
           )}
           <button
@@ -185,9 +191,13 @@ function Playground({ study }: { study: Study }) {
           </button>
           <div className="budget-note">
             <ShieldCheck size={15} />
-            {config
-              ? `${config.budget.requests_used} / ${config.budget.requests_limit} shared requests used today · no automatic retries`
-              : "Loading local budget…"}
+            {config?.public_demo
+              ? "Public demo uses recorded evidence; no paid requests are sent."
+              : config?.budget
+                ? `${config.budget.requests_used} / ${config.budget.requests_limit} shared requests used today · no automatic retries`
+                : config
+                  ? "Live requests are disabled; budget counters are unavailable."
+                  : "Loading local budget…"}
           </div>
         </Panel>
         <Panel
