@@ -1,0 +1,36 @@
+# Local planning and agent instructions
+[Pp][Rr][Oo][Jj][Ee][Cc][Tt].md
+[Ss][Cc][Oo][Pp][Ee].md
+[Aa][Gg][Ee][Nn][Tt].md
+[Aa][Gg][Ee][Nn][Tt][Ss].md
+.agents/
+.codex/
+
+# Credentials and local environments
+.env
+.env.*
+*.env
+*.pem
+*.key
+credentials*.json
+secrets/
+.aws/
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python and build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.DS_Store
+.idea/
+.vscode/
