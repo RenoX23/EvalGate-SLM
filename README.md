@@ -78,6 +78,11 @@ Frontend checks: `npm --prefix web run lint`, `npm --prefix web run format:check
 and `npm --prefix web run build`. Development: start the Python server, then
 `npm --prefix web run dev`; Vite proxies `/api` to port 8000.
 
+[Architecture and request flow](docs/architecture.md) explain the shared Python
+engine and the boundary between recorded evidence and live diagnostics. The
+[local dashboard audit](docs/audits/phase-4-local.md) records verification and
+the remaining release gate.
+
 ## Delivery
 
 1. Establish the package, checks, and CI.
