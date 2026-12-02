@@ -70,3 +70,6 @@ offline rules/replay runs, strict output scoring, telemetry and paired release g
 Defaults require 90% joint accuracy, 99% schema validity and no baseline regression.
 The existing rules baseline fails that quality floor; a passing mechanics test with
 relaxed thresholds is not a release-quality result.
+
+The [Phase 2 audit](docs/audits/phase-2.md) records the gate verification and
+independent review.
