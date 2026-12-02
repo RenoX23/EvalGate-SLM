@@ -96,7 +96,8 @@ and `npm --prefix web run build`. Development: start the Python server, then
 [Architecture and request flow](docs/architecture.md) explain the shared Python
 engine and the boundary between recorded evidence and live diagnostics. The
 [local dashboard audit](docs/audits/phase-4-local.md) records verification and
-the remaining release gate.
+the local milestone's limitations. The [release audit](docs/audits/phase-4.md)
+records the public checks, CI evidence and final independent PASS.
 
 ## Delivery
 
