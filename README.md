@@ -5,9 +5,12 @@ latency, cost, and failure evidence.
 
 ## Status
 
-Foundation in progress. The installed CLI currently provides help and version
+Foundation verified locally and in hosted CI. The installed CLI currently provides help and version
 information. Dataset, evaluation runner, model comparisons, dashboard, and deployment
 are planned; no model-quality or cost-saving results are claimed.
+
+Foundation verification and the independent audit verdict are recorded in
+[the Phase 0 audit](docs/audits/phase-0.md).
 
 ## Development
 
