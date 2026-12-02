@@ -60,3 +60,5 @@ synthetic rows represent 50 scenario groups, with separate development, validati
 and drift sets. They are pipeline fixtures, not a production benchmark or adequate
 fine-tuning data. The keyword baseline deliberately misses paraphrases, negation
 and instruction overrides. Its results are recorded in `results/baseline-v1.json`.
+
+The [Phase 1 audit](docs/audits/phase-1.md) records verification and limitations.
