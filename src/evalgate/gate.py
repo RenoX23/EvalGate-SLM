@@ -40,6 +40,14 @@ def compare(dataset: Path, baseline: Path, candidate: Path, policy: Policy) -> d
         raise ValueError("release gates require the held-out test split")
     old_outcomes, new_outcomes = old.outcome_map(), new.outcome_map()
     old_metrics, new_metrics = summarize(cases, old_outcomes), summarize(cases, new_outcomes)
+    old_attempted = sum(
+        not (item.response_metadata and item.response_metadata.get("attempted") is False)
+        for item in old.outcomes
+    )
+    new_attempted = sum(
+        not (item.response_metadata and item.response_metadata.get("attempted") is False)
+        for item in new.outcomes
+    )
     reasons: list[str] = []
     group_count = len({case.scenario_id for case in cases})
     if len(cases) < policy.min_cases:
@@ -49,11 +57,17 @@ def compare(dataset: Path, baseline: Path, candidate: Path, policy: Policy) -> d
     for field, floor in (("joint_correct", policy.min_joint), ("schema_valid", policy.min_schema)):
         old_value = finite_number(old_metrics[field], field, 0, 1)
         new_value = finite_number(new_metrics[field], field, 0, 1)
-        if new_value < floor:
+        if new_attempted == len(cases) and new_value < floor:
             reasons.append(f"{field}: candidate {new_value:.6f} below floor {floor:.6f}")
-        if old_value - new_value > policy.max_drop + 1e-12:
+        if (
+            old_attempted == new_attempted == len(cases)
+            and old_value - new_value > policy.max_drop + 1e-12
+        ):
             reasons.append(f"{field}: regression exceeds allowed drop {policy.max_drop:.6f}")
-    if any(item.error is not None for item in old.outcomes + new.outcomes):
+    if any(
+        item.error is not None and item.error != "invalid_output"
+        for item in old.outcomes + new.outcomes
+    ):
         reasons.append("provider failures make release evidence incomplete")
     groups: dict[str, list[int]] = {}
     for case in cases:
@@ -62,12 +76,30 @@ def compare(dataset: Path, baseline: Path, candidate: Path, policy: Policy) -> d
         )
         groups.setdefault(case.scenario_id, []).append(delta)
     clusters = list(groups.values())
+    incomplete = any(
+        item.response_metadata and item.response_metadata.get("attempted") is False
+        for item in old.outcomes + new.outcomes
+    )
+    if incomplete:
+        reasons.append("unattempted cases: paired quality and interval are unavailable")
     rng = random.Random(0)
     samples: list[float] = []
-    for _ in range(2000):
+    for _ in range(0 if incomplete else 2000):
         sample = [rng.choice(clusters) for _ in clusters]
         samples.append(sum(sum(group) for group in sample) / sum(len(group) for group in sample))
     samples.sort()
+    if old_attempted != len(cases):
+        old_metrics = {
+            "status": "incomplete",
+            "planned_count": len(cases),
+            "attempted_count": old_attempted,
+        }
+    if new_attempted != len(cases):
+        new_metrics = {
+            "status": "incomplete",
+            "planned_count": len(cases),
+            "attempted_count": new_attempted,
+        }
     return {
         "gate_version": 1,
         "scorer_sha256": hashlib.sha256(
@@ -97,9 +129,11 @@ def compare(dataset: Path, baseline: Path, candidate: Path, policy: Policy) -> d
         or policy.max_drop > 0
         or policy.min_cases < 200
         or policy.min_groups < 50,
-        "paired_joint_delta": sum(sum(group) for group in clusters) / len(cases),
-        "group_bootstrap_95_interval": [samples[49], samples[1949]],
-        "bootstrap": {"seed": 0, "iterations": 2000, "groups": len(clusters)},
+        "paired_joint_delta": None
+        if incomplete
+        else sum(sum(group) for group in clusters) / len(cases),
+        "group_bootstrap_95_interval": None if incomplete else [samples[49], samples[1949]],
+        "bootstrap": {"seed": 0, "iterations": 0 if incomplete else 2000, "groups": len(clusters)},
         "uncertainty_note": "Descriptive grouped bootstrap; gate uses point thresholds. "
         "Synthetic scenarios do not establish production safety.",
     }

@@ -189,6 +189,7 @@ def execute(
             error = "timeout"
         except ProviderError as exc:
             error = exc.category
+            response_metadata = exc.metadata
             if exc.stop_run:
                 stopped = error
         elapsed = perf_counter() - started
@@ -374,6 +375,17 @@ def load_run(path: Path, dataset: Path) -> tuple[Run, list[Case]]:
         response_metadata = item.get("response_metadata")
         if response_metadata is not None and not isinstance(response_metadata, dict):
             raise ValueError("response metadata must be an object or null")
+        if response_metadata and "attempted" in response_metadata:
+            if type(response_metadata["attempted"]) is not bool:
+                raise ValueError("attempted marker must be boolean")
+            if response_metadata["attempted"] is False and (
+                raw is not None
+                or error is None
+                or elapsed != 0
+                or item["input_tokens"] is not None
+                or item["output_tokens"] is not None
+            ):
+                raise ValueError("unattempted outcome cannot claim output, usage or elapsed time")
         if response_metadata and response_metadata.get("finish_reason") not in (None, "stop"):
             if error is None:
                 raise ValueError("incomplete completion must be marked failed")

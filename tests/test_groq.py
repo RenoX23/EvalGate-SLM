@@ -144,14 +144,15 @@ def test_malformed_wire_response(monkeypatch: pytest.MonkeyPatch, mutation: str)
         provider.complete("a", "system", "user", 30)
 
 
-@pytest.mark.parametrize("status", [400, 401, 403, 404, 429, 500])
+@pytest.mark.parametrize("status", [302, 400, 401, 403, 404, 429, 500])
 def test_http_client_errors_stop_batch(monkeypatch: pytest.MonkeyPatch, status: int) -> None:
     class Socket:
         def settimeout(self, seconds: float) -> None:
             assert seconds > 0
 
     class Response:
-        pass
+        def read1(self, count: int) -> bytes:
+            return b"{}"
 
     response = Response()
     response.status = status
@@ -174,4 +175,46 @@ def test_http_client_errors_stop_batch(monkeypatch: pytest.MonkeyPatch, status: 
     monkeypatch.setattr("evalgate.groq.http.client.HTTPSConnection", lambda *a, **kw: Connection())
     with pytest.raises(ProviderError) as failure:
         _post("fake-key", {}, 10)
-    assert failure.value.stop_run == (400 <= status < 500)
+    assert failure.value.stop_run == (status < 500)
+
+
+def test_json_rejection_records_only_safe_code(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Socket:
+        def settimeout(self, seconds: float) -> None:
+            assert seconds > 0
+
+    class Response:
+        status = 400
+
+        def read1(self, count: int) -> bytes:
+            return json.dumps(
+                {
+                    "error": {
+                        "code": "json_validate_failed",
+                        "message": "sensitive reflected data",
+                        "failed_generation": "private generation",
+                    }
+                }
+            ).encode()
+
+    class Connection:
+        sock = Socket()
+
+        def connect(self) -> None:
+            pass
+
+        def request(self, *args: object, **kwargs: object) -> None:
+            pass
+
+        def getresponse(self) -> Response:
+            return Response()
+
+        def close(self) -> None:
+            pass
+
+    monkeypatch.setattr("evalgate.groq.http.client.HTTPSConnection", lambda *a, **kw: Connection())
+    with pytest.raises(ProviderError) as failure:
+        _post("test-key", {}, 10)
+    assert failure.value.category == "invalid_output" and not failure.value.stop_run
+    assert failure.value.metadata == {"http_status": 400, "provider_code": "json_validate_failed"}
+    assert "private" not in repr(failure.value.metadata)

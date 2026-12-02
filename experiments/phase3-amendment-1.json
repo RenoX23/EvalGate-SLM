@@ -1,0 +1,17 @@
+{
+  "amendment_date": "2026-12-02",
+  "timing": "After interrupted 20b/v1 test, before any remaining held-out candidate requests",
+  "interrupted_run": "20b-v1-test.json",
+  "sha256": "bc519c230d9ff40557b453a749cab44b4140a788050c2796c77654136d9f470c",
+  "attempted": 92,
+  "successful_responses": 91,
+  "unknown_provider_errors": 1,
+  "not_attempted": 108,
+  "failed_case_id": "test-023-3",
+  "decision": "Preserve the interrupted configuration and its failed gate; do not resend attempted or skipped cases in this configuration.",
+  "comparison_policy": "Exclude interrupted v1 test from complete quality, cost, latency and prompt/model paired comparisons. The attempted prefix is grouped by intent and is not representative. Show operational attempted/unattempted counts and failure explicitly.",
+  "remaining_held_out_candidates": ["20b/v2", "20b/v3", "120b/v1"],
+  "unchanged": ["dataset", "labels", "prompts", "generation parameters", "no retries", "original total request/reservation caps"],
+  "prospective_error_handling": "Only observed HTTP400 code json_validate_failed is a per-case schema rejection; unknown permanent errors still stop the batch. Prior unknown error is never reclassified.",
+  "scope_acceptance": "At least one untouched model candidate must complete all 200 held-out cases and be compared with rules on identical IDs; quality failures are reported, not hidden."
+}

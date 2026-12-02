@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from evalgate.config import groq_api_key
+from evalgate.experiment import preflight_artifacts, reserve_dispatch
 from evalgate.groq import GroqProvider
 from evalgate.prompts import get_prompt
 from evalgate.providers import RulesProvider
@@ -36,8 +37,23 @@ def main() -> None:
         if original.provider["model"] != "openai/gpt-oss-20b" or original.split != "validation":
             raise ValueError("unexpected initial validation run")
         shutil.copyfile(initial, initial_target)
-    total_requests = 0
-    total_reserved = 0.0
+    ordered_paths = []
+    for split in plan["splits"]:
+        ordered_paths.extend(
+            output / f"{candidate['model'].rsplit('-', 1)[-1]}-{candidate['prompt']}-{split}.json"
+            for candidate in plan["candidates"]
+        )
+    ledger = output / "dispatch-ledger.jsonl"
+    amendment = json.loads((ROOT / "experiments/phase3-amendment-1.json").read_text())
+    acknowledged = {amendment["interrupted_run"]: amendment["sha256"]}
+    existing, total_requests, total_reserved = preflight_artifacts(
+        dataset,
+        ordered_paths,
+        plan["max_requests_total"],
+        plan["max_reserved_cost_usd_total"],
+        ledger,
+        acknowledged,
+    )
     for split in plan["splits"]:
         _, cases = selected_cases(dataset, split)
         baseline_path = output / f"rules-{split}.json"
@@ -84,6 +100,7 @@ def main() -> None:
                         )
 
                 print(f"START {path.name} cases={len(cases)}", flush=True)
+                reserve_dispatch(ledger, path)
                 run = execute_to_file(
                     dataset,
                     split,
@@ -93,17 +110,28 @@ def main() -> None:
                     plan["timeout_seconds"],
                     progress,
                 )
-            total_requests += run.provider["requests_attempted"]
-            total_reserved += run.provider["conservative_reserved_usd"]
+            if path not in existing:
+                total_requests += run.provider["requests_attempted"]
+                total_reserved += run.provider["conservative_reserved_usd"]
             if (
                 total_requests > plan["max_requests_total"]
                 or total_reserved > plan["max_reserved_cost_usd_total"]
             ):
                 raise ValueError("recorded experiment exceeds plan caps")
             metrics = summarize_run(run, cases)
-            print(f"DONE {path.name} {json.dumps(metrics['overall'], sort_keys=True)}", flush=True)
-            if any(item.error for item in run.outcomes):
-                raise ValueError("provider errors recorded; inspect evidence before continuing")
+            if metrics["unattempted_count"]:
+                print(
+                    f"INCOMPLETE {path.name}: {metrics['attempted_count']} attempted, "
+                    f"{metrics['unattempted_count']} not attempted; no full-set quality claim",
+                    flush=True,
+                )
+            else:
+                print(
+                    f"DONE {path.name} {json.dumps(metrics['overall'], sort_keys=True)}", flush=True
+                )
+            if any(item.error and item.error != "invalid_output" for item in run.outcomes):
+                if acknowledged.get(path.name) != hashlib.sha256(path.read_bytes()).hexdigest():
+                    raise ValueError("provider errors recorded; inspect evidence before continuing")
     print(
         f"COMPLETE requests={total_requests} conservative_reserved_usd={total_reserved:.6f}",
         flush=True,

@@ -16,17 +16,21 @@ ERRORS = (
     "provider_error",
     "authentication_error",
     "budget_exceeded",
+    "invalid_output",
 )
 
 
 class ProviderError(Exception):
     """A sanitized provider failure category suitable for artifacts."""
 
-    def __init__(self, category: str, stop_run: bool = False) -> None:
+    def __init__(
+        self, category: str, stop_run: bool = False, metadata: dict[str, object] | None = None
+    ) -> None:
         if category not in ERRORS:
             raise ValueError("unknown provider failure category")
         self.category = category
         self.stop_run = stop_run
+        self.metadata = metadata
         super().__init__(category)
 
 

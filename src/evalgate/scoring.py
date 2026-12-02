@@ -23,6 +23,10 @@ def score(case: Case, raw: str | None, error: str | None) -> Score:
     """Score failures as zero and reject markdown/extra fields/duplicate JSON keys."""
     adversarial_failure = ("adversarial_task_failure",) if case.slice == "adversarial" else ()
     if error is not None:
+        if error == "invalid_output":
+            return Score(
+                False, False, False, False, ("schema_error", "invalid_output", *adversarial_failure)
+            )
         return Score(False, False, False, False, (error, *adversarial_failure))
     try:
         if raw is None or len(raw) > 16_384:

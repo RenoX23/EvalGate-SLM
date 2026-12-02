@@ -53,7 +53,24 @@ def _post(key: str, payload: dict[str, object], timeout: float) -> tuple[object,
             category = "rate_limit" if response.status == 429 else "provider_error"
             if response.status in (401, 403):
                 category = "authentication_error"
-            raise ProviderError(category, stop_run=400 <= response.status < 500)
+            code = "unrecognized"
+            if response.status == 400:
+                remaining()
+                error_bytes = response.read1(32768)
+                try:
+                    error_body = parse_json(error_bytes.decode("utf-8"))
+                    if (
+                        isinstance(error_body, dict)
+                        and isinstance(error_body.get("error"), dict)
+                        and error_body["error"].get("code") == "json_validate_failed"
+                    ):
+                        code = "json_validate_failed"
+                except (ValueError, UnicodeError):
+                    code = "unrecognized"
+            metadata = {"http_status": response.status, "provider_code": code}
+            if response.status == 400 and code == "json_validate_failed":
+                raise ProviderError("invalid_output", metadata=metadata)
+            raise ProviderError(category, stop_run=response.status < 500, metadata=metadata)
         headers = {
             name.lower(): value
             for name, value in response.getheaders()

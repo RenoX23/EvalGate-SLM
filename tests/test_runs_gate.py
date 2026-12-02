@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from evalgate.analysis import analyze_runs
+from evalgate.experiment import preflight_artifacts, reserve_dispatch
 from evalgate.gate import Policy, compare
 from evalgate.prompts import get_prompt
 from evalgate.providers import Completion, ProviderError, ReplayProvider, RulesProvider
@@ -419,3 +421,124 @@ def test_old_format_remains_readable(dataset: Path, tmp_path: Path) -> None:
     path.write_text(json.dumps(row), encoding="utf-8")
     run, _ = load_run(path, dataset)
     assert all(item.response_metadata is None for item in run.outcomes)
+
+
+def test_cost_estimate_is_separate_from_actual_bill(dataset: Path) -> None:
+    run = execute(dataset, "test", get_prompt("v1"), RulesProvider())
+    outcomes = tuple(replace(item, input_tokens=100, output_tokens=20) for item in run.outcomes)
+    priced = replace(
+        run,
+        outcomes=outcomes,
+        provider={
+            **run.provider,
+            "pricing": {
+                "input_per_million_usd": 0.17,
+                "output_per_million_usd": 0.36,
+            },
+        },
+    )
+    _, cases = selected_cases(dataset, "test")
+    result = summarize_run(priced, cases)
+    assert result["estimated_uncached_list_cost_usd"] == pytest.approx(0.0000968)
+    assert result["cost_usd"] is None
+    unknown = replace(priced, outcomes=(replace(outcomes[0], input_tokens=None), *outcomes[1:]))
+    assert summarize_run(unknown, cases)["estimated_uncached_list_cost_usd"] is None
+
+
+def test_unattempted_rows_do_not_distort_latency(dataset: Path) -> None:
+    class FatalProvider(FailingProvider):
+        def complete(
+            self, case_id: str, system: str, user: str, timeout_seconds: float
+        ) -> Completion:
+            raise ProviderError("provider_error", stop_run=True)
+
+    run = execute(dataset, "test", get_prompt("v1"), FatalProvider())
+    _, cases = selected_cases(dataset, "test")
+    summary = summarize_run(run, cases)
+    assert summary["attempted_count"] == 1 and summary["unattempted_count"] == 3
+    assert summary["timing"]["p95_seconds"] == run.outcomes[0].elapsed_seconds
+    assert summary["overall"]["count"] == 4
+
+
+def test_analysis_is_recomputed_and_keeps_failures(dataset: Path, tmp_path: Path) -> None:
+    path = baseline(dataset, tmp_path)
+    report = analyze_runs(dataset, [path])
+    record = report["runs"][0]
+    assert record["summary"]["overall"]["joint_correct"] == 0.75
+    assert record["errors"][0]["case_id"] == "case-3"
+    with pytest.raises(ValueError, match="distinct"):
+        analyze_runs(dataset, [path, path])
+    with pytest.raises(ValueError, match="distinct"):
+        analyze_runs(dataset, [])
+
+
+def test_experiment_prescan_counts_all_existing_spend(dataset: Path, tmp_path: Path) -> None:
+    source = baseline(dataset, tmp_path)
+    run, _ = load_run(source, dataset)
+    provider = {
+        **run.provider,
+        "kind": "groq",
+        "requests_attempted": 4,
+        "conservative_reserved_usd": 0.01,
+    }
+    first, second, third = [tmp_path / name for name in ("a.json", "b.json", "c.json")]
+    save_run(replace(run, provider=provider), first)
+    save_run(replace(run, provider=provider), second)
+    ledger = tmp_path / "ledger.jsonl"
+    existing, requests, cost = preflight_artifacts(dataset, [first, second, third], 12, 1, ledger)
+    assert existing == {first, second} and requests == 8 and cost == 0.02
+    with pytest.raises(ValueError, match="caps"):
+        preflight_artifacts(dataset, [first, second, third], 7, 1, ledger)
+    with pytest.raises(ValueError, match="gap"):
+        preflight_artifacts(dataset, [third, first, second], 12, 1, ledger)
+
+
+def test_orphan_journal_and_missing_reserved_run_block(dataset: Path, tmp_path: Path) -> None:
+    output = tmp_path / "missing.json"
+    journal = output.with_suffix(".json.journal.jsonl")
+    journal.write_text("incomplete", encoding="utf-8")
+    ledger = tmp_path / "ledger.jsonl"
+    with pytest.raises(ValueError, match="orphan journal"):
+        preflight_artifacts(dataset, [output], 12, 1, ledger)
+    reserve_dispatch(ledger, output)
+    with pytest.raises(ValueError, match="prior spend unknown"):
+        preflight_artifacts(dataset, [output], 12, 1, ledger)
+
+
+@pytest.mark.parametrize("missing", ["requests_attempted", "conservative_reserved_usd"])
+def test_missing_paid_telemetry_cannot_be_counted_as_free(
+    dataset: Path, tmp_path: Path, missing: str
+) -> None:
+    source = baseline(dataset, tmp_path)
+    run, _ = load_run(source, dataset)
+    provider = {
+        **run.provider,
+        "kind": "groq",
+        "requests_attempted": 4,
+        "conservative_reserved_usd": 0.01,
+    }
+    del provider[missing]
+    output = tmp_path / "paid.json"
+    save_run(replace(run, provider=provider), output)
+    with pytest.raises(ValueError, match="missing paid telemetry"):
+        preflight_artifacts(dataset, [output], 12, 1, tmp_path / "ledger.jsonl")
+
+
+def test_incomplete_gate_suppresses_quality_delta_and_interval(
+    dataset: Path, tmp_path: Path
+) -> None:
+    class FatalProvider(FailingProvider):
+        def complete(
+            self, case_id: str, system: str, user: str, timeout_seconds: float
+        ) -> Completion:
+            raise ProviderError("provider_error", stop_run=True)
+
+    run = execute(dataset, "test", get_prompt("v1"), FatalProvider())
+    path = tmp_path / "incomplete.json"
+    save_run(run, path)
+    result = compare(dataset, baseline(dataset, tmp_path), path, small_policy())
+    assert not result["passed"]
+    assert result["paired_joint_delta"] is None
+    assert result["group_bootstrap_95_interval"] is None
+    assert result["candidate"]["status"] == "incomplete"
+    assert "joint_correct" not in result["candidate"]

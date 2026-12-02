@@ -32,6 +32,8 @@ htmlcov/
 build/
 dist/
 runs/
+*.journal.jsonl
+dispatch-ledger.jsonl
 .DS_Store
 .idea/
 .vscode/

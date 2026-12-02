@@ -25,12 +25,16 @@ so changing prompts for the rules adapter does not establish a prompt improvemen
 Each run stores format/task version, dataset hash, selected split, prompt text/hash,
 provider/model identity, effective provider parameters, timeout, UTC start time,
 and per-case raw output, sanitized failure, elapsed adapter time and token usage.
-Unknown usage stays null. The current offline adapters cannot report time to first
-token or billable cost; those summary values stay null. Reported p95 uses nearest
+Unknown usage stays null. Billable cost and time to first token stay null.
+Groq runs separately report estimated uncached list cost using recorded token
+usage and dated price assumptions; this is not an invoice or a free-tier charge.
+Reported p95 uses nearest
 rank over all attempt durations and measures adapter wall time, not production
 serving latency. Failures remain in the denominator. Adapters enforce their own
 network timeout; the synchronous runner detects overdue returns but cannot kill
 a blocked third-party adapter. No retry loop can multiply request spend here.
+Unattempted cases after a stopped batch remain in the quality denominator but are
+excluded from latency. Attempted and unattempted counts are reported separately.
 
 Replay requires `--provider replay --responses PATH`. The JSON object must have
 exactly the case IDs in the selected split. Each value is either
@@ -83,3 +87,53 @@ model execution; they support reproducibility, not tamper-proof evidence.
 
 The report identifies both providers and prompt hashes, and flags `contains_replay`.
 A passing offline replay check verifies gate mechanics, not a live model's quality.
+
+## Bounded Groq inference
+
+Put `GROQ_API_KEY=...` in a local ignored `.env`, or configure the process environment
+(which takes precedence). The literal file loader does not execute commands,
+interpolate variables or read unrelated secrets. Do not commit or paste credentials.
+
+```sh
+evalgate run --dataset data/support-v1.jsonl --provider groq --model openai/gpt-oss-20b --prompt v1 --max-requests 200 --max-cost-usd 0.25 --interval 3.2 --output runs/groq-20b-v1.json
+```
+
+The official Groq HTTPS endpoint is fixed; redirects are never followed. The
+adapter sends system and customer messages separately, no tools, temperature 0,
+seed 0, JSON object mode, low reasoning effort, a bounded output-token cap and no
+reasoning-content logs. It records actual response model, backend fingerprint,
+request ID, finish reason, network time and reported usage. The provider only
+promises best-effort determinism, not identical results on every repeated call.
+
+The adapter reserves a conservative cost estimate before sending, using UTF-8 byte
+counts plus framing allowance and the maximum output tokens. It cannot enforce a
+provider invoice cap; use account spend limits for that. Limits include already
+attempted failed requests. No request is retried automatically. Permanent HTTP
+errors, rate limits and exhausted budgets stop further dispatch; unattempted cases
+are explicitly marked failed. The transport bounds response size and uses an I/O
+deadline after connection setup (DNS resolution is subject to OS behavior).
+One precise exception is an observed HTTP 400 with code `json_validate_failed`:
+this is a schema failure (`invalid_output`), not a batch configuration failure.
+The adapter records only the whitelisted code/status, never the provider error
+message or `failed_generation`, and does not retry the case. Other 400 errors still
+stop dispatch. Unknown historical failures are not retrospectively reclassified.
+
+Before any request, the CLI exclusively reserves the output and journal paths.
+Each outcome is flushed and fsynced to a companion `.journal.jsonl`. A crash leaves
+an incomplete output rejected by the gate, and completed responses in the journal.
+An interrupted in-flight request may have been charged even without a checkpoint;
+its status is unknown. There is no automatic resumption or resend of those cases.
+Inspect the journal before any manual recovery. Completed artifacts in the frozen
+experiment are validated and reused, not sent again.
+Journals and the local dispatch ledger are ignored by Git; publish reviewed completed
+run artifacts for reproducibility. The experiment pre-scans all completed spending
+before dispatch and rejects missing reserved outputs or orphan journals. Deleting
+all local spend evidence prevents reliable accounting and requires manual review.
+
+The frozen plan is `experiments/phase3-plan.json`. `python tools/run_phase3.py
+--execute` requires the key and may send real requests; it is never run in CI.
+`python tools/analyze_phase3.py` rebuilds the recorded analysis offline.
+
+Provider references: [API](https://console.groq.com/docs/api-reference),
+[models/pricing](https://console.groq.com/docs/models),
+[rate limits](https://console.groq.com/docs/rate-limits), verified 2026-12-02.

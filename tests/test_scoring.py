@@ -83,3 +83,9 @@ def test_complete_success_and_fixed_denominator(case: Case) -> None:
     assert metrics["count"] == 1
     assert metrics["joint_correct"] == 1
     assert metrics["schema_valid"] == 1
+
+
+def test_provider_rejected_json_is_a_schema_failure(case: Case) -> None:
+    result = score(case, None, "invalid_output")
+    assert not result.schema_valid and not result.joint_correct
+    assert result.failures == ("schema_error", "invalid_output", "adversarial_task_failure")
