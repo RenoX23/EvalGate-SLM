@@ -22,3 +22,5 @@ jobs:
       - run: python -m pip install --force-reinstall --no-deps dist/*.whl
       - run: evalgate --help
       - run: evalgate baseline --dataset data/support-v1.jsonl
+      - run: evalgate run --dataset data/support-v1.jsonl --output runs/rules.json
+      - run: evalgate gate --dataset data/support-v1.jsonl --baseline runs/rules.json --candidate runs/rules.json --fail-under 0.40

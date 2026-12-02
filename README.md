@@ -6,8 +6,8 @@ latency, cost, and failure evidence.
 ## Status
 
 Foundation verified locally and in hosted CI. The CLI now validates versioned
-synthetic support fixtures and scores a deterministic rules baseline. Model
-comparisons, regression gates, dashboard, and deployment are planned; no model-quality
+synthetic support fixtures, records provider runs and applies a regression gate.
+Real model comparisons, dashboard, and deployment are planned; no model-quality
 or cost-saving results are claimed.
 
 Foundation verification and the independent audit verdict are recorded in
@@ -62,3 +62,11 @@ fine-tuning data. The keyword baseline deliberately misses paraphrases, negation
 and instruction overrides. Its results are recorded in `results/baseline-v1.json`.
 
 The [Phase 1 audit](docs/audits/phase-1.md) records verification and limitations.
+
+## Regression checks
+
+[Evaluation commands and policy](docs/evaluation.md) describe versioned prompts,
+offline rules/replay runs, strict output scoring, telemetry and paired release gates.
+Defaults require 90% joint accuracy, 99% schema validity and no baseline regression.
+The existing rules baseline fails that quality floor; a passing mechanics test with
+relaxed thresholds is not a release-quality result.
