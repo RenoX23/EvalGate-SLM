@@ -524,6 +524,21 @@ def test_missing_paid_telemetry_cannot_be_counted_as_free(
         preflight_artifacts(dataset, [output], 12, 1, tmp_path / "ledger.jsonl")
 
 
+def test_paid_attempt_count_must_match_evidence(dataset: Path, tmp_path: Path) -> None:
+    source = baseline(dataset, tmp_path)
+    run, _ = load_run(source, dataset)
+    provider = {
+        **run.provider,
+        "kind": "groq",
+        "requests_attempted": 0,
+        "conservative_reserved_usd": 0.01,
+    }
+    output = tmp_path / "paid.json"
+    save_run(replace(run, provider=provider), output)
+    with pytest.raises(ValueError, match="disagrees"):
+        preflight_artifacts(dataset, [output], 12, 1, tmp_path / "ledger.jsonl")
+
+
 def test_incomplete_gate_suppresses_quality_delta_and_interval(
     dataset: Path, tmp_path: Path
 ) -> None:
@@ -542,3 +557,8 @@ def test_incomplete_gate_suppresses_quality_delta_and_interval(
     assert result["group_bootstrap_95_interval"] is None
     assert result["candidate"]["status"] == "incomplete"
     assert "joint_correct" not in result["candidate"]
+    record = analyze_runs(dataset, [path])["runs"][0]
+    assert record["coverage_complete"] is False
+    assert record["summary"]["dispatched_failures"] == 1
+    assert record["summary"]["full_set_quality"] is None
+    assert sum(item["attempted"] for item in record["errors"]) == 1

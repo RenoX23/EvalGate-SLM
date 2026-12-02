@@ -28,8 +28,10 @@ def analyze_runs(dataset: Path, paths: list[Path]) -> dict[str, object]:
         identities.add(identity)
         digests.add(run.dataset_sha256)
         outcomes = run.outcome_map()
+        records = {item.case_id: item for item in run.outcomes}
         errors: list[dict[str, object]] = []
         for case in cases:
+            metadata = records[case.case_id].response_metadata
             result = score(case, *outcomes[case.case_id])
             if not result.joint_correct:
                 errors.append(
@@ -37,6 +39,7 @@ def analyze_runs(dataset: Path, paths: list[Path]) -> dict[str, object]:
                         "case_id": case.case_id,
                         "scenario_id": case.scenario_id,
                         "slice": case.slice,
+                        "attempted": not (metadata and metadata.get("attempted") is False),
                         "failures": list(result.failures),
                     }
                 )
@@ -58,6 +61,13 @@ def analyze_runs(dataset: Path, paths: list[Path]) -> dict[str, object]:
                 "full_set_quality": None,
                 "full_set_latency": None,
                 "full_set_cost": None,
+                "dispatched_failures": sum(
+                    bool(item.error)
+                    and not (
+                        item.response_metadata and item.response_metadata.get("attempted") is False
+                    )
+                    for item in run.outcomes
+                ),
             }
         reports.append(
             {

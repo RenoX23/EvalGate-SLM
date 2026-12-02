@@ -193,6 +193,8 @@ def execute(
             if exc.stop_run:
                 stopped = error
         elapsed = perf_counter() - started
+        if response_metadata and response_metadata.get("attempted") is False:
+            elapsed = 0
         if elapsed > timeout:
             raw, error = None, "timeout"
         outcome = Outcome(

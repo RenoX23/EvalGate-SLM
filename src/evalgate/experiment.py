@@ -55,6 +55,12 @@ def preflight_artifacts(
         count = run.provider["requests_attempted"]
         if type(count) is not int or count < 0:
             raise ValueError("invalid recorded request count")
+        attempted = sum(
+            not (item.response_metadata and item.response_metadata.get("attempted") is False)
+            for item in run.outcomes
+        )
+        if count != attempted:
+            raise ValueError("recorded request count disagrees with dispatched outcomes")
         requests += count
         cost += finite_number(
             run.provider["conservative_reserved_usd"], "recorded reservation", 0, 5

@@ -180,7 +180,11 @@ class GroqProvider:
             + self.max_completion_tokens * output_price
         ) / 1_000_000
         if self.requests >= self.max_requests or self.reserved_usd + reserve > self.max_cost_usd:
-            raise ProviderError("budget_exceeded", stop_run=True)
+            raise ProviderError(
+                "budget_exceeded",
+                stop_run=True,
+                metadata={"attempted": False, "blocked_by": "budget_exceeded"},
+            )
         if self._last_request is not None:
             wait = max(0, self.interval_seconds - (monotonic() - self._last_request))
             if wait >= timeout_seconds:
