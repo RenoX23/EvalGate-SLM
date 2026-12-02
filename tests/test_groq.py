@@ -151,7 +151,12 @@ def test_http_client_errors_stop_batch(monkeypatch: pytest.MonkeyPatch, status: 
             assert seconds > 0
 
     class Response:
+        done = False
+
         def read1(self, count: int) -> bytes:
+            if self.done:
+                return b""
+            self.done = True
             return b"{}"
 
     response = Response()
@@ -186,8 +191,8 @@ def test_json_rejection_records_only_safe_code(monkeypatch: pytest.MonkeyPatch) 
     class Response:
         status = 400
 
-        def read1(self, count: int) -> bytes:
-            return json.dumps(
+        def __init__(self) -> None:
+            body = json.dumps(
                 {
                     "error": {
                         "code": "json_validate_failed",
@@ -196,6 +201,10 @@ def test_json_rejection_records_only_safe_code(monkeypatch: pytest.MonkeyPatch) 
                     }
                 }
             ).encode()
+            self.chunks = iter([body[:7], body[7:31], body[31:], b""])
+
+        def read1(self, count: int) -> bytes:
+            return next(self.chunks)
 
     class Connection:
         sock = Socket()
@@ -218,3 +227,17 @@ def test_json_rejection_records_only_safe_code(monkeypatch: pytest.MonkeyPatch) 
     assert failure.value.category == "invalid_output" and not failure.value.stop_run
     assert failure.value.metadata == {"http_status": 400, "provider_code": "json_validate_failed"}
     assert "private" not in repr(failure.value.metadata)
+
+
+def test_network_failure_timing_is_retained(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_post(*args: object) -> tuple[object, dict[str, str]]:
+        raise ProviderError(
+            "invalid_output", metadata={"http_status": 400, "provider_code": "json_validate_failed"}
+        )
+
+    monkeypatch.setattr("evalgate.groq._post", fake_post)
+    provider = GroqProvider("test", "openai/gpt-oss-20b", 1, 0.25, 0)
+    with pytest.raises(ProviderError) as failure:
+        provider.complete("a", "system", "user", 30)
+    assert failure.value.metadata["network_seconds"] >= 0
+    assert failure.value.metadata["provider_code"] == "json_validate_failed"

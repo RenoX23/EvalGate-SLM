@@ -35,6 +35,11 @@ network timeout; the synchronous runner detects overdue returns but cannot kill
 a blocked third-party adapter. No retry loop can multiply request spend here.
 Unattempted cases after a stopped batch remain in the quality denominator but are
 excluded from latency. Attempted and unattempted counts are reported separately.
+Full-run network p95 is reported only when every attempt has a network duration.
+The recorded study captured network durations for returned completions but not
+early HTTP-rejected outcomes. Those historical gaps remain unknown. The adapter
+now also retains sanitized failure timing for subsequent collections. Adapter
+wall-time p95 includes client pacing and must not be used to rank model-only speed.
 
 Replay requires `--provider replay --responses PATH`. The JSON object must have
 exactly the case IDs in the selected split. Each value is either

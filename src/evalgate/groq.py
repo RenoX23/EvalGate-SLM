@@ -55,9 +55,19 @@ def _post(key: str, payload: dict[str, object], timeout: float) -> tuple[object,
                 category = "authentication_error"
             code = "unrecognized"
             if response.status == 400:
-                remaining()
-                error_bytes = response.read1(32768)
+                error_chunks: list[bytes] = []
+                error_size = 0
+                while error_size <= 32768:
+                    remaining()
+                    chunk = response.read1(32769 - error_size)
+                    if not chunk:
+                        break
+                    error_chunks.append(chunk)
+                    error_size += len(chunk)
                 try:
+                    if error_size > 32768:
+                        raise ValueError("error response exceeds diagnostic limit")
+                    error_bytes = b"".join(error_chunks)
                     error_body = parse_json(error_bytes.decode("utf-8"))
                     if (
                         isinstance(error_body, dict)
@@ -208,7 +218,15 @@ class GroqProvider:
         remaining_timeout = timeout_seconds - (monotonic() - attempt_start)
         if remaining_timeout <= 0:
             raise TimeoutError()
-        body, self.rate_headers = _post(self._key, payload, remaining_timeout)
+        try:
+            body, self.rate_headers = _post(self._key, payload, remaining_timeout)
+        except ProviderError as exc:
+            exc.metadata = {**(exc.metadata or {}), "network_seconds": monotonic() - started}
+            raise
+        except TimeoutError as exc:
+            raise ProviderError(
+                "timeout", metadata={"network_seconds": monotonic() - started}
+            ) from exc
         network_seconds = monotonic() - started
         try:
             if not isinstance(body, dict) or body.get("model") != self.model:
