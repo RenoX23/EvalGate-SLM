@@ -7,7 +7,8 @@ latency, cost, and failure evidence.
 
 The CLI validates versioned synthetic support fixtures, records provider runs and
 applies a regression gate. The recorded Groq experiment completed 788 requests;
-the dashboard and public deployment remain to be built. No fine-tuning, routing
+the local dashboard supports inspection, comparisons, policy experiments and a
+bounded live playground. Public deployment is deferred pending local review. No fine-tuning, routing
 or production cost-saving claim is made.
 
 Foundation verification and the independent audit verdict are recorded in
@@ -35,8 +36,47 @@ python -m pytest
 python -m build
 ```
 
-The foundation has no runtime dependencies and requires no API keys or GPU.
-Development dependencies require package-index access during installation.
+Recorded results, the CLI and tests require no API keys or GPU. The dashboard
+uses pinned FastAPI, Pydantic and Uvicorn dependencies to serve and validate the
+existing Python engine. Installation requires package-index access.
+
+## Local dashboard
+
+Requires Node.js 24.11.0 and npm in addition to the Python setup above. Build once:
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+python tools/serve_dashboard.py
+```
+
+Open **http://127.0.0.1:8000**. On PowerShell use `npm.cmd` if script execution
+policy blocks `npm`. Subsequent runs need only the Python server command. Run
+commands from the repository root. The server binds to loopback only.
+
+- **Overview:** recorded quality, coverage, release verdicts and separate drift fixtures.
+- **Compare:** paired case changes, exact prompts, latency, token usage and cost estimates.
+- **Case explorer:** search and filter inputs, expected labels, exact outputs and errors.
+- **Release gate:** adjust thresholds against saved outputs and export the verdict as JSON.
+- **Playground:** one optional live diagnostic with model and prompt controls.
+
+Light and dark themes follow the system initially; your selected theme persists
+in this browser. All recorded views work without credentials. To enable the live
+playground, place `GROQ_API_KEY=...` in the ignored root `.env` (or environment),
+then start `python tools/serve_dashboard.py --live`. Messages are sent to Groq
+only when you click **Run one live request**. Use synthetic text.
+
+Live calls are limited to one concurrent request, 25 shared requests per UTC day
+and $0.05 of conservative daily reservations. Reservations persist in ignored
+`runtime/playground.sqlite3`; failures remain reserved and no retries are sent.
+Reservations are not bills. A custom message has no accuracy score; a matching
+recorded example gets a single-case label check, never a benchmark score. Live
+responses do not alter the recorded study. This is a local workbench; public live
+access needs a separate deployment review.
+
+Frontend checks: `npm --prefix web run lint`, `npm --prefix web run format:check`
+and `npm --prefix web run build`. Development: start the Python server, then
+`npm --prefix web run dev`; Vite proxies `/api` to port 8000.
 
 ## Delivery
 
