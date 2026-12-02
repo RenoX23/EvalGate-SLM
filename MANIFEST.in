@@ -1,4 +1,5 @@
 include .gitattributes
+include app.py vercel.json .vercelignore .python-version .node-version
 recursive-include data *.jsonl *.md
 recursive-include results *.json
 recursive-include tools *.py

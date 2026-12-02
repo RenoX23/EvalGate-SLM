@@ -38,6 +38,7 @@ node_modules/
 runtime/
 .browser-profile/
 artifacts/
+.vercel/
 .DS_Store
 .idea/
 .vscode/
