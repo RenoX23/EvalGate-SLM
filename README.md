@@ -5,10 +5,10 @@ latency, cost, and failure evidence.
 
 ## Status
 
-Foundation verified locally and in hosted CI. The CLI now validates versioned
-synthetic support fixtures, records provider runs and applies a regression gate.
-Real model comparisons, dashboard, and deployment are planned; no model-quality
-or cost-saving results are claimed.
+The CLI validates versioned synthetic support fixtures, records provider runs and
+applies a regression gate. The recorded Groq experiment completed 788 requests;
+the dashboard and public deployment remain to be built. No fine-tuning, routing
+or production cost-saving claim is made.
 
 Foundation verification and the independent audit verdict are recorded in
 [the Phase 0 audit](docs/audits/phase-0.md).
@@ -73,3 +73,22 @@ relaxed thresholds is not a release-quality result.
 
 The [Phase 2 audit](docs/audits/phase-2.md) records the gate verification and
 independent review.
+
+## Recorded model results
+
+[Results and limitations](docs/results.md) include raw artifacts, the frozen plan,
+its interrupted-run amendment, and offline reproduction instructions.
+
+On 200 synthetic held-out rows representing 50 scenario groups, joint exact match
+was 42.5% for rules, 81.5% for GPT-OSS 20B/few-shot, 82.5% for 20B/checklist,
+and 92.5% for GPT-OSS 120B/direct. The 120B candidate had 100% schema validity and
+passed the configured aggregate gate. It still missed 7 of 50 adversarial cases;
+that pass does not establish production readiness or security. The two complete
+20B configurations failed policy. The interrupted 20B/direct run is reported as
+incomplete, with no full-set score.
+
+```sh
+python tools/analyze_phase3.py
+```
+
+This recomputes the recorded analysis without API keys or network requests.

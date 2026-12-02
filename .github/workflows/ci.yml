@@ -24,3 +24,5 @@ jobs:
       - run: evalgate baseline --dataset data/support-v1.jsonl
       - run: evalgate run --dataset data/support-v1.jsonl --output runs/rules.json
       - run: evalgate gate --dataset data/support-v1.jsonl --baseline runs/rules.json --candidate runs/rules.json --fail-under 0.40
+      - run: python tools/analyze_phase3.py
+      - run: git diff --exit-code -- results/experiments/phase3-v1/summary.json docs/results.md

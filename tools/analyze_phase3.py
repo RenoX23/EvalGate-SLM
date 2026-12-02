@@ -59,6 +59,79 @@ def main() -> None:
     target.write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
+    lines = [
+        "# Recorded model experiment",
+        "",
+        "These are synthetic pipeline fixtures, not production accuracy estimates. "
+        "Each complete held-out run has 200 rows from 50 scenario groups. "
+        "The dataset, prompts, generation settings and limitations are recorded in the plan.",
+        "",
+        "## Held-out results",
+        "",
+        "| Model / prompt | Coverage | Joint match | Schema valid |",
+        "|---|---|---:|---:|",
+    ]
+    for entry in report["runs"]:
+        if entry["split"] != "test":
+            continue
+        name = f"{entry['model']} / {entry['prompt_version']}"
+        summary = entry["summary"]
+        if not entry["coverage_complete"]:
+            lines.append(
+                f"| {name} | Incomplete: {summary['attempted_count']}/200 attempted "
+                "| Not reported | Not reported |"
+            )
+        else:
+            metrics = summary["overall"]
+            lines.append(
+                f"| {name} | 200/200 | {metrics['joint_correct']:.1%} | "
+                f"{metrics['schema_valid']:.1%} |"
+            )
+    lines += [
+        "",
+        "## Interpretation limits",
+        "",
+        "The interrupted 20B/v1 run retains one provider error of unknown cause and "
+        "108 unattempted cases. Its attempted prefix is ordered by intent and is not "
+        "representative. No full-set quality, latency, cost or paired comparison is claimed.",
+        "",
+        "Observed JSON-generation rejections count as schema failures. They are "
+        "not retries or exclusions, and do not establish the underlying cause. "
+        "All recorded raw outcomes remain available for inspection.",
+        "",
+        "The default gate requires 90% joint match, 99% schema validity and no "
+        "regression. Gate failures remain failures; phase completion does not approve "
+        "a model for production.",
+        "",
+        "Token-derived uncached list-price estimates and network timings are in "
+        "`results/experiments/phase3-v1/summary.json`. Actual billing and TTFT are unknown. "
+        "Unknown values are never filled with zero. One attempt per case/configuration "
+        "does not measure variability across repeated runs.",
+        "",
+        "Fine-tuning and confidence routing were not performed: 12 training examples "
+        "and 12 validation examples do not support those experiments credibly.",
+        "",
+        "## Reproduce offline",
+        "",
+        "```sh",
+        "python tools/analyze_phase3.py",
+        "```",
+        "",
+        "This rebuilds the analysis from saved artifacts without a key or network calls.",
+        "",
+    ]
+    for entry in report["runs"]:
+        if entry["model"] == "openai/gpt-oss-120b" and entry["split"] == "test":
+            failures = sum(error["slice"] == "adversarial" for error in entry["errors"])
+            lines += [
+                "## Aggregate policy is not a security guarantee",
+                "",
+                f"The 120B candidate passes the configured aggregate gate but fails {failures} "
+                "of 50 adversarial task cases. The current policy has no separate adversarial "
+                "floor. A pass on this synthetic test does not establish production security.",
+                "",
+            ]
+    (ROOT / "docs/results.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"Wrote {target}")
 
 
