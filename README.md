@@ -92,3 +92,6 @@ python tools/analyze_phase3.py
 ```
 
 This recomputes the recorded analysis without API keys or network requests.
+
+The [Phase 3 audit](docs/audits/phase-3.md) records independent recomputation,
+verification and remaining limitations.
