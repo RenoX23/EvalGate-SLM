@@ -3,6 +3,8 @@
 import hashlib
 import json
 import math
+import os
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -26,6 +28,7 @@ class Outcome:
     elapsed_seconds: float
     input_tokens: int | None
     output_tokens: int | None
+    response_metadata: dict[str, object] | None = None
 
 
 @dataclass(frozen=True)
@@ -48,15 +51,37 @@ class Run:
 def summarize_run(run: Run, cases: list[Case]) -> dict[str, object]:
     """Distinguish measured adapter timing from unsupported token/cost estimates."""
     outcomes = run.outcome_map()
-    elapsed = sorted(item.elapsed_seconds for item in run.outcomes)
-    if not elapsed:
+    attempts = [
+        item
+        for item in run.outcomes
+        if not item.response_metadata or item.response_metadata.get("attempted") is not False
+    ]
+    elapsed = sorted(item.elapsed_seconds for item in attempts)
+    if not run.outcomes:
         raise ValueError("cannot summarize an empty run")
     usage: dict[str, int | None] = {}
     for name in ("input_tokens", "output_tokens"):
         values = [getattr(item, name) for item in run.outcomes]
         usage[name] = sum(values) if all(value is not None for value in values) else None
+    pricing = run.provider.get("pricing")
+    estimate: float | None = None
+    if isinstance(pricing, dict) and all(value is not None for value in usage.values()):
+        input_price = finite_number(pricing.get("input_per_million_usd"), "input_price", 0, 1000)
+        output_price = finite_number(pricing.get("output_per_million_usd"), "output_price", 0, 1000)
+        estimate = (
+            int(usage["input_tokens"] or 0) * input_price
+            + int(usage["output_tokens"] or 0) * output_price
+        ) / 1_000_000
+    network_times = [
+        finite_number(item.response_metadata["network_seconds"], "network_seconds", 0, 86400)
+        for item in run.outcomes
+        if item.response_metadata and "network_seconds" in item.response_metadata
+    ]
+    network_times.sort()
     return {
         "overall": summarize(cases, outcomes),
+        "attempted_count": len(attempts),
+        "unattempted_count": len(run.outcomes) - len(attempts),
         "by_slice": {
             label: summarize(
                 [c for c in cases if c.slice == label],
@@ -74,11 +99,17 @@ def summarize_run(run: Run, cases: list[Case]) -> dict[str, object]:
         "timing": {
             "measurement": "adapter_wall_time",
             "provider_kind": run.provider["kind"],
-            "p95_seconds": elapsed[math.ceil(0.95 * len(elapsed)) - 1],
+            "p95_seconds": elapsed[math.ceil(0.95 * len(elapsed)) - 1] if elapsed else None,
             "ttft_seconds": None,
+            "network_p95_seconds": (
+                network_times[math.ceil(0.95 * len(network_times)) - 1]
+                if len(network_times) == len(run.outcomes)
+                else None
+            ),
         },
         "usage": usage,
         "cost_usd": None,
+        "estimated_uncached_list_cost_usd": estimate,
     }
 
 
@@ -107,19 +138,40 @@ def selected_cases(path: Path, split: str) -> tuple[str, list[Case]]:
 
 
 def execute(
-    path: Path, split: str, prompt: Prompt, provider: Provider, timeout_seconds: float = 30
+    path: Path,
+    split: str,
+    prompt: Prompt,
+    provider: Provider,
+    timeout_seconds: float = 30,
+    on_outcome: Callable[[Outcome], None] | None = None,
 ) -> Run:
     """Run each case once; provider failures become explicit zero-score attempts."""
     timeout = finite_number(timeout_seconds, "timeout_seconds", 0.001, 300)
     digest, cases = selected_cases(path, split)
     started_at = datetime.now(UTC).isoformat()
     outcomes: list[Outcome] = []
+    stopped: str | None = None
     for case in cases:
+        if stopped is not None:
+            outcome = Outcome(
+                case.case_id,
+                None,
+                stopped,
+                0,
+                None,
+                None,
+                {"attempted": False, "blocked_by": stopped},
+            )
+            outcomes.append(outcome)
+            if on_outcome is not None:
+                on_outcome(outcome)
+            continue
         started = perf_counter()
         raw: str | None = None
         error: str | None = None
         input_tokens: int | None = None
         output_tokens: int | None = None
+        response_metadata: dict[str, object] | None = None
         try:
             completion = provider.complete(case.case_id, prompt.system, case.text, timeout)
             if not isinstance(completion.text, str) or len(completion.text) > 16_384:
@@ -127,21 +179,41 @@ def execute(
             raw = completion.text
             input_tokens = _tokens(completion.input_tokens)
             output_tokens = _tokens(completion.output_tokens)
+            response_metadata = completion.response_metadata
+            if response_metadata is not None and response_metadata.get("finish_reason") not in (
+                None,
+                "stop",
+            ):
+                raw, error = None, "provider_error"
         except TimeoutError:
             error = "timeout"
         except ProviderError as exc:
             error = exc.category
+            if exc.stop_run:
+                stopped = error
         elapsed = perf_counter() - started
         if elapsed > timeout:
             raw, error = None, "timeout"
-        outcomes.append(Outcome(case.case_id, raw, error, elapsed, input_tokens, output_tokens))
+        outcome = Outcome(
+            case.case_id, raw, error, elapsed, input_tokens, output_tokens, response_metadata
+        )
+        outcomes.append(outcome)
+        if on_outcome is not None:
+            on_outcome(outcome)
     return Run(digest, split, prompt, provider.metadata(), timeout, started_at, tuple(outcomes))
 
 
 def save_run(run: Run, path: Path) -> None:
     """Refuse to overwrite prior evidence; interrupted files fail validation."""
+    text = _serialize_run(run)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="\n") as destination:
+        destination.write(text)
+
+
+def _serialize_run(run: Run) -> str:
     payload = {
-        "format_version": 1,
+        "format_version": 2,
         "task_version": TASK_VERSION,
         "dataset_sha256": run.dataset_sha256,
         "split": run.split,
@@ -151,10 +223,62 @@ def save_run(run: Run, path: Path) -> None:
         "started_at": run.started_at,
         "outcomes": [asdict(item) for item in run.outcomes],
     }
-    text = json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("x", encoding="utf-8", newline="\n") as destination:
-        destination.write(text)
+    return json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
+
+
+def execute_to_file(
+    path: Path,
+    split: str,
+    prompt: Prompt,
+    provider: Provider,
+    output: Path,
+    timeout_seconds: float = 30,
+    on_outcome: Callable[[Outcome], None] | None = None,
+) -> Run:
+    """Reserve output before spending and fsync a journal after each outcome."""
+    digest, _ = selected_cases(path, split)
+    finite_number(timeout_seconds, "timeout_seconds", 0.001, 300)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    journal_path = output.with_suffix(output.suffix + ".journal.jsonl")
+    with output.open("x+", encoding="utf-8", newline="\n") as destination:
+        destination.write(json.dumps({"status": "incomplete", "journal": journal_path.name}) + "\n")
+        destination.flush()
+        os.fsync(destination.fileno())
+        with journal_path.open("x", encoding="utf-8", newline="\n") as journal:
+            header = {
+                "dataset_sha256": digest,
+                "split": split,
+                "prompt": asdict(prompt),
+                "provider": provider.metadata(),
+                "timeout_seconds": timeout_seconds,
+            }
+            journal.write(json.dumps({"header": header}, allow_nan=False) + "\n")
+            journal.flush()
+            os.fsync(journal.fileno())
+
+            def checkpoint(outcome: Outcome) -> None:
+                journal.write(
+                    json.dumps(
+                        {"outcome": asdict(outcome), "provider_state": provider.metadata()},
+                        allow_nan=False,
+                    )
+                    + "\n"
+                )
+                journal.flush()
+                os.fsync(journal.fileno())
+                if on_outcome is not None:
+                    on_outcome(outcome)
+
+            run = execute(path, split, prompt, provider, timeout_seconds, checkpoint)
+            if run.dataset_sha256 != digest:
+                raise ValueError("dataset changed after output reservation")
+            text = _serialize_run(run)
+            destination.seek(0)
+            destination.write(text)
+            destination.truncate()
+            destination.flush()
+            os.fsync(destination.fileno())
+    return run
 
 
 def _tokens(value: object) -> int | None:
@@ -187,7 +311,7 @@ def load_run(path: Path, dataset: Path) -> tuple[Run, list[Case]]:
     }
     if not isinstance(row, dict) or set(row) != fields:
         raise ValueError("unexpected run fields")
-    if type(row["format_version"]) is not int or row["format_version"] != 1:
+    if type(row["format_version"]) is not int or row["format_version"] not in (1, 2):
         raise ValueError("unsupported run format")
     if row["task_version"] != TASK_VERSION:
         raise ValueError("incompatible task version")
@@ -222,14 +346,17 @@ def load_run(path: Path, dataset: Path) -> tuple[Run, list[Case]]:
     outcomes: list[Outcome] = []
     ids: set[str] = set()
     for item in records:
-        if not isinstance(item, dict) or set(item) != {
+        outcome_fields = {
             "case_id",
             "raw",
             "error",
             "elapsed_seconds",
             "input_tokens",
             "output_tokens",
-        }:
+        }
+        if row["format_version"] == 2:
+            outcome_fields.add("response_metadata")
+        if not isinstance(item, dict) or set(item) != outcome_fields:
             raise ValueError("unexpected outcome fields")
         case_id = _string(item["case_id"])
         if case_id in ids:
@@ -244,6 +371,12 @@ def load_run(path: Path, dataset: Path) -> tuple[Run, list[Case]]:
         elapsed = finite_number(item["elapsed_seconds"], "elapsed_seconds", 0, 86400)
         if elapsed > timeout and error != "timeout":
             raise ValueError("overdue attempt must be marked timeout")
+        response_metadata = item.get("response_metadata")
+        if response_metadata is not None and not isinstance(response_metadata, dict):
+            raise ValueError("response metadata must be an object or null")
+        if response_metadata and response_metadata.get("finish_reason") not in (None, "stop"):
+            if error is None:
+                raise ValueError("incomplete completion must be marked failed")
         outcomes.append(
             Outcome(
                 case_id,
@@ -252,6 +385,7 @@ def load_run(path: Path, dataset: Path) -> tuple[Run, list[Case]]:
                 elapsed,
                 _tokens(item["input_tokens"]),
                 _tokens(item["output_tokens"]),
+                response_metadata,
             )
         )
     if ids != {case.case_id for case in cases}:

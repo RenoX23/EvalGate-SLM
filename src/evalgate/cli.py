@@ -6,12 +6,14 @@ from collections.abc import Sequence
 from importlib.metadata import version
 from pathlib import Path
 
+from evalgate.config import groq_api_key
 from evalgate.dataset import SPLITS
 from evalgate.gate import Policy, compare
+from evalgate.groq import PRICING, GroqProvider
 from evalgate.prompts import PROMPTS, get_prompt
-from evalgate.providers import ReplayProvider, RulesProvider
+from evalgate.providers import Provider, ReplayProvider, RulesProvider
 from evalgate.report import baseline_report
-from evalgate.runs import execute, save_run, selected_cases, summarize_run
+from evalgate.runs import execute_to_file, selected_cases, summarize_run
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -25,14 +27,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         "baseline", help="validate fixtures and score the rules baseline"
     )
     baseline.add_argument("--dataset", type=Path, required=True)
-    run = commands.add_parser("run", help="record rules or offline replay outcomes")
+    run = commands.add_parser("run", help="record rules, replay or bounded Groq outcomes")
     run.add_argument("--dataset", type=Path, required=True)
     run.add_argument("--split", choices=SPLITS, default="test")
-    run.add_argument("--provider", choices=("rules", "replay"), default="rules")
+    run.add_argument("--provider", choices=("rules", "replay", "groq"), default="rules")
     run.add_argument("--responses", type=Path)
     run.add_argument("--prompt", choices=tuple(PROMPTS), default="v1")
     run.add_argument("--timeout", type=float, default=30)
     run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--model", choices=tuple(PRICING), default="openai/gpt-oss-20b")
+    run.add_argument("--max-requests", type=int)
+    run.add_argument("--max-cost-usd", type=float, default=0.25)
+    run.add_argument("--interval", type=float, default=2.1)
     gate = commands.add_parser("gate", help="compare compatible held-out runs")
     gate.add_argument("--dataset", type=Path, required=True)
     gate.add_argument("--baseline", type=Path, required=True)
@@ -49,15 +55,31 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if (args.provider == "replay") != (args.responses is not None):
                     raise ValueError("--responses is required only for replay")
                 _, cases = selected_cases(args.dataset, args.split)
-                provider = (
+                if args.output.exists():
+                    raise ValueError("output already exists; choose a new run path before spending")
+                provider: Provider = (
                     ReplayProvider(args.responses, {case.case_id for case in cases})
                     if args.provider == "replay"
                     else RulesProvider()
                 )
-                result = execute(
-                    args.dataset, args.split, get_prompt(args.prompt), provider, args.timeout
+                if args.provider == "groq":
+                    if args.max_requests is None or args.max_requests < len(cases):
+                        raise ValueError("Groq requires --max-requests covering the selected split")
+                    provider = GroqProvider(
+                        groq_api_key(),
+                        args.model,
+                        args.max_requests,
+                        args.max_cost_usd,
+                        args.interval,
+                    )
+                result = execute_to_file(
+                    args.dataset,
+                    args.split,
+                    get_prompt(args.prompt),
+                    provider,
+                    args.output,
+                    args.timeout,
                 )
-                save_run(result, args.output)
                 print(json.dumps(summarize_run(result, cases), indent=2, sort_keys=True))
                 return 0
             comparison = compare(

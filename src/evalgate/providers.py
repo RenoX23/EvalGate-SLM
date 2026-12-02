@@ -9,16 +9,24 @@ from typing import Protocol
 from evalgate.baseline import predict
 from evalgate.jsonio import read_json
 
-ERRORS = ("timeout", "rate_limit", "transport_error", "provider_error")
+ERRORS = (
+    "timeout",
+    "rate_limit",
+    "transport_error",
+    "provider_error",
+    "authentication_error",
+    "budget_exceeded",
+)
 
 
 class ProviderError(Exception):
     """A sanitized provider failure category suitable for artifacts."""
 
-    def __init__(self, category: str) -> None:
+    def __init__(self, category: str, stop_run: bool = False) -> None:
         if category not in ERRORS:
             raise ValueError("unknown provider failure category")
         self.category = category
+        self.stop_run = stop_run
         super().__init__(category)
 
 
@@ -29,6 +37,7 @@ class Completion:
     text: str
     input_tokens: int | None = None
     output_tokens: int | None = None
+    response_metadata: dict[str, object] | None = None
 
 
 class Provider(Protocol):

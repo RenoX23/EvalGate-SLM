@@ -11,7 +11,14 @@ import pytest
 from evalgate.gate import Policy, compare
 from evalgate.prompts import get_prompt
 from evalgate.providers import Completion, ProviderError, ReplayProvider, RulesProvider
-from evalgate.runs import execute, load_run, save_run, selected_cases, summarize_run
+from evalgate.runs import (
+    execute,
+    execute_to_file,
+    load_run,
+    save_run,
+    selected_cases,
+    summarize_run,
+)
 
 
 @pytest.fixture
@@ -357,3 +364,58 @@ def test_cli_run_and_no_overwrite(dataset: Path, tmp_path: Path) -> None:
     assert load_run(destination, dataset)[0].provider["kind"] == "rules"
     result = subprocess.run(args, capture_output=True, text=True, timeout=20, check=False)
     assert result.returncode == 2
+
+
+def test_checkpoint_survives_interruption_without_resending(dataset: Path, tmp_path: Path) -> None:
+    class InterruptedProvider(FailingProvider):
+        calls = 0
+
+        def complete(
+            self, case_id: str, system: str, user: str, timeout_seconds: float
+        ) -> Completion:
+            self.calls += 1
+            if self.calls == 3:
+                raise RuntimeError("interrupted")
+            return Completion('{"intent":"other","order_id":null}')
+
+    provider = InterruptedProvider()
+    path = tmp_path / "interrupted.json"
+    with pytest.raises(RuntimeError):
+        execute_to_file(dataset, "test", get_prompt("v1"), provider, path)
+    journal = path.with_suffix(".json.journal.jsonl")
+    records = [json.loads(line) for line in journal.read_text().splitlines()]
+    assert len(records) == 3 and "header" in records[0]
+    assert records[1]["outcome"]["case_id"] == "case-0"
+    with pytest.raises(ValueError):
+        load_run(path, dataset)
+    with pytest.raises(FileExistsError):
+        execute_to_file(dataset, "test", get_prompt("v1"), provider, path)
+    assert provider.calls == 3
+
+
+def test_fatal_provider_error_stops_network_but_keeps_denominator(dataset: Path) -> None:
+    class FatalProvider(FailingProvider):
+        calls = 0
+
+        def complete(
+            self, case_id: str, system: str, user: str, timeout_seconds: float
+        ) -> Completion:
+            self.calls += 1
+            raise ProviderError("provider_error", stop_run=True)
+
+    provider = FatalProvider()
+    run = execute(dataset, "test", get_prompt("v1"), provider)
+    assert provider.calls == 1 and len(run.outcomes) == 4
+    assert all(item.error == "provider_error" for item in run.outcomes)
+    assert all(item.response_metadata["attempted"] is False for item in run.outcomes[1:])
+
+
+def test_old_format_remains_readable(dataset: Path, tmp_path: Path) -> None:
+    path = baseline(dataset, tmp_path)
+    row = json.loads(path.read_text())
+    row["format_version"] = 1
+    for item in row["outcomes"]:
+        del item["response_metadata"]
+    path.write_text(json.dumps(row), encoding="utf-8")
+    run, _ = load_run(path, dataset)
+    assert all(item.response_metadata is None for item in run.outcomes)
