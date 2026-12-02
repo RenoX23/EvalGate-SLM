@@ -34,6 +34,10 @@ dist/
 runs/
 *.journal.jsonl
 dispatch-ledger.jsonl
+node_modules/
+runtime/
+.browser-profile/
+artifacts/
 .DS_Store
 .idea/
 .vscode/
