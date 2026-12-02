@@ -361,6 +361,10 @@ select:hover {
   background: var(--accent-soft);
   color: var(--accent);
 }
+.transition-filter {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
 .middot {
   padding: 0 7px;
   color: var(--muted);
