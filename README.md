@@ -1,10 +1,34 @@
-# EvalGate-SLM
+<div align="center">
 
-Evaluate a support-triage model change before release. Compare quality, inspect failures, and test a release policy against recorded evidence.
+<h1>
+  <img src="docs/assets/evalgate-wordmark.svg" alt="EvalGate-SLM" width="640" />
+</h1>
 
-**[Live dashboard](https://evalgate-slm.vercel.app)** | [Recorded results](docs/results.md) | [Architecture](docs/architecture.md)
+<h3>Evaluate · Compare · Decide — Evidence before release</h3>
 
-No sign-in required. Public comparisons use saved model outputs; paid inference is available locally.
+<p>
+  An evaluation workspace for support-triage language models.<br />
+  Compare model and prompt changes, inspect failures, and test release policies against recorded evidence.
+</p>
+
+<p>
+  <a href="https://github.com/RenoX23/EvalGate-SLM/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11 and 3.12 tested in CI" /></a>
+  <a href="https://github.com/RenoX23/EvalGate-SLM/actions/workflows/ci.yml"><img src="https://github.com/RenoX23/EvalGate-SLM/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/code%20style-Ruff-D7FF64?logo=ruff&amp;logoColor=white" alt="Code style: Ruff" /></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/testing-pytest-0A9EDC?logo=pytest&amp;logoColor=white" alt="Testing: pytest" /></a>
+</p>
+
+<p>
+  <a href="https://evalgate-slm.vercel.app"><strong>Live dashboard</strong></a> ·
+  <a href="docs/results.md">Recorded results</a> ·
+  <a href="docs/architecture.md">Architecture</a>
+</p>
+
+<p><sub>No sign-in required. Public comparisons use saved outputs; paid inference is available locally.</sub></p>
+
+</div>
+
+---
 
 ## Why this project exists
 

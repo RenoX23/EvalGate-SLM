@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">EvalGate-SLM</title>
+  <desc id="description">A teal evaluation gate and check mark above the EvalGate-SLM wordmark.</desc>
+  <defs>
+    <linearGradient id="accent" x1="362" y1="30" x2="482" y2="174" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46CEB5"/>
+      <stop offset="1" stop-color="#087F72"/>
+    </linearGradient>
+  </defs>
+  <path d="M420 18 496 62v88l-76 44-76-44V62l76-44Z" fill="#139787" fill-opacity=".07"/>
+  <path d="m420 18 76 44v88l-76 44-76-44V62l76-44Z" stroke="#139787" stroke-opacity=".24" stroke-width="1.5"/>
+  <path d="M376 62h88v25M464 137v25h-88V62" stroke="url(#accent)" stroke-width="9" stroke-linecap="square"/>
+  <path d="m397 113 18 18 44-49" stroke="url(#accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="344" cy="106" r="4" fill="#139787"/>
+  <circle cx="496" cy="106" r="4" fill="#139787"/>
+  <text x="420" y="276" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="88" font-weight="750" letter-spacing="-3"><tspan fill="#718792">Eval</tspan><tspan fill="#139787">Gate</tspan><tspan fill="#718792" font-size="43" font-weight="500" letter-spacing="-1">-SLM</tspan></text>
+  <path d="M246 308h58M536 308h58" stroke="#139787" stroke-width="2"/>
+  <text x="420" y="313" text-anchor="middle" fill="#718792" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3">EVIDENCE BEFORE RELEASE</text>
+</svg>
